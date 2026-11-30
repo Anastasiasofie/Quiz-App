@@ -47,7 +47,7 @@ thema;frage;antwort_a;antwort_b;antwort_c;antwort_d;richtige_antwort
 | 5     | antwort_d         | `Frage.antworten[3]`          |
 | 6     | richtige_antwort  | `Frage.richtige_antwort`      |
 
-#### Weitere Regeln für die CSV :
+### Weitere Regeln für die CSV : 
 
 * Jede Frage muss genau 7 Felder enthalten.
 * Alle Felder müssen ausgefüllt sein.
@@ -57,15 +57,16 @@ thema;frage;antwort_a;antwort_b;antwort_c;antwort_d;richtige_antwort
 * Die erste Zeile enthält die Spaltenüberschriften und wird beim Import übersprungen.
 * Die Antworten dürfen kein Semikolon enthalten, da dieses als Trennzeichen verwendet wird.
 
-## 4.Datenstrukturen
-Frage = eine einzelne Frage
+## 4.Datenstrukturen  
 
-Fragensatz = mehrere Fragen zu einem Thema
+Frage = eine einzelne Frage  
 
-Fragensammlung = mehrere Fragensätze
- 
+Fragensatz = mehrere Fragen zu einem Thema  
+
+Fragensammlung = mehrere Fragensätze  
+
 Fragensammlung -> Fragensatz -> Frage
 
 ## 5.Unit tests Aufbau
 
-( "Testfall", "[Funktionsname]")
+("Testfall", "[Funktionsname]")
