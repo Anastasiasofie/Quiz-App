@@ -14,7 +14,7 @@
 #define DATUM_LEN 20    //JJJJ-MM-TT HH:MM
 
 typedef enum {
-    OK =0,
+    OK = 0,
     ERR_DATEI_FEHLT,     //Datei existiert nicht
     ERR_DATEI_LEER,     //Datei enthält keine Frage
     ERR_FORMAT,         //Datei hat ungültiges Format
