@@ -59,16 +59,33 @@ static void quiz_spielen(const Fragensatz *satz, Ergebnis *ergebnis)
     Ergebnis ergebnis_aktuell;
     memset(&ergebnis_aktuell, 0, sizeof ergebnis_aktuell);
     ergebnis_Zeitstempel(ergebnis_aktuell.datum);
-    strcpy(ergebnis_aktuell.thema, r.thema, MAX_TEXT - 1);
+    snprintf(ergebnis_aktuell.thema, sizeof ergebnis_aktuell.thema, "%s", r.thema);
 
     ergebnis_aktuell.richtig = r.richtige_antworten;
     ergebnis_aktuell.gesamt = r.anzahl_fragen;
 
     char meldung[MAX_MELDUNG];
-    if (ergebnisse_speichern(erg_pfad, &ergebnis_aktuell, meldung, sizeof meldung) != OK)
+    if (ergebnisse_speichern(STANDARD_ERGEBNISSE, &ergebnis_aktuell, meldung, sizeof meldung) != OK)
     {
         ui_fehler(meldung);
     }
     runde_freigeben(&r);
 }
 
+static void verlauf_zeigen(const char *erg_pfad){
+    Ergebnis *liste;
+    int n;
+    char meldung[MAX_MELDUNG];
+    if (ergebnisse_laden(erg_pfad, &liste, &n, meldung, sizeof meldung) != OK)
+    {
+        ui_fehler(meldung);
+        return;
+    }
+    ui_verlauf_anzeigen(liste, n);
+    free(liste);
+}
+
+int main(int argc, char **argv)
+{
+
+}
