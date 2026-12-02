@@ -1,9 +1,7 @@
 #include "quiz.h"
+
 #include <stdlib.h>
 #include <string.h>
-
-#include "data.h"
-#include "quiz.h"
 
 Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsch)
 

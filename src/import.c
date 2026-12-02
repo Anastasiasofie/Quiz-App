@@ -6,7 +6,7 @@
 #include <string.h>
 
 
-FILE *open_csv(const char *dateiname){     //öffnet CSV Datei und gibt FILE Zeiger zurück, bei Fehler gibt es NULL zurück
+FILE *csv_oeffnen(const char *dateiname){     //öffnet CSV Datei und gibt FILE Zeiger zurück, bei Fehler gibt es NULL zurück
     FILE *datei = fopen(dateiname, "r");
 
     if (datei == NULL) {
@@ -18,7 +18,7 @@ FILE *open_csv(const char *dateiname){     //öffnet CSV Datei und gibt FILE Zei
 };	
 
 
-int parse_csv_line(const char *zeile, char felder[][MAX_TEXT], int max_felder){  
+int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_felder){  
     /*felder ist eine Matrix, jede Zeile ist ein char array,Frage, antwort_a und so weiter wird da drin gespeichert*/
 
     if (zeile == NULL || felder == NULL || max_felder <= 0) {
@@ -62,7 +62,7 @@ int parse_csv_line(const char *zeile, char felder[][MAX_TEXT], int max_felder){
 };
 
 
-int validate_question(char felder[][MAX_TEXT], int anzahl_felder) {
+int frage_pruefen(char felder[][MAX_TEXT], int anzahl_felder) {
 
     // Prüfen, ob genau 7 Felder vorhanden sind
     if (felder == NULL || anzahl_felder != 7) {
@@ -80,13 +80,13 @@ int validate_question(char felder[][MAX_TEXT], int anzahl_felder) {
 }
 
 
-int parse_correct_answer(const char *richtige_Antwort) {     //wichtig damit man als Antwort sowohl 1-4 als auch A-D eingeben kann
+int richtige_antwort_umwandeln(const char *richtige_antwort) {     //wichtig damit man als Antwort sowohl 1-4 als auch A-D eingeben kann
 
-    if (richtige_Antwort == NULL || strlen(richtige_Antwort) != 1) {
+    if (richtige_antwort == NULL || strlen(richtige_antwort) != 1) {
         return -1;
     }
 
-    char zeichen = richtige_Antwort[0];
+    char zeichen = richtige_antwort[0];
 
     if (zeichen >= 'a' && zeichen <= 'd') {
         zeichen = zeichen - 'a' + 'A';
@@ -103,7 +103,7 @@ int parse_correct_answer(const char *richtige_Antwort) {     //wichtig damit man
     return -1;
 }
 
-Fragensatz *find_fragensatz(Fragensammlung *sammlung, const char *thema) {
+Fragensatz *finde_fragensatz(Fragensammlung *sammlung, const char *thema) {
 
     if (sammlung == NULL || thema == NULL) {
         return NULL;
@@ -130,11 +130,11 @@ if (dateiname == NULL || sammlung == NULL) {
     return ERR_PARAMETER;
 }
 
-FILE *datei = open_csv(dateiname); 
+FILE *datei = csv_oeffnen(dateiname); 
 
 if (datei == NULL) {
         fprintf(stderr, "Fehler: CSV-Datei konnte nicht geöffnet werden.\n");
-        return ERR_FILE;
+        return ERR_DATEI_FEHLT;
 }
 
 // Maximale Länge einer Zeile:
@@ -172,29 +172,29 @@ if (datei == NULL) {
     if (strchr(zeile, '\n') == NULL && !feof(datei)) {
         fprintf(stderr, "Fehler: Zeile %d ist zu lang.\n", zeilennummer);
         fclose(datei);
-        return ERR_LINE_TOO_LONG;
+        return ERR_ZEILE_ZU_LANG;
     }
 
     // CSV-Zeile aufteilen
-    int anzahl_felder = parse_csv_line(zeile, felder, 7);
+    int anzahl_felder = csv_zeile_aufteilen(zeile, felder, 7);
 
-    if (!validate_question(felder, anzahl_felder)) {
+    if (!frage_pruefen(felder, anzahl_felder)) {
         fprintf(stderr, "Fehler: Ungültige Frage in Zeile %d.\n", zeilennummer);
         fclose(datei);
-        return ERR_INVALID_QUESTION;
+        return ERR_UNGUELTIGE_FRAGE;
     }
 
     // Richtige Antwort überprüfen
-    int richtige_antwort = parse_correct_answer(felder[6]);
+    int richtige_antwort = richtige_antwort_umwandeln(felder[6]);
 
     if (richtige_antwort == -1) {
         fprintf(stderr, "Fehler: Ungültige richtige Antwort in Zeile %d.\n", zeilennummer);
         fclose(datei);
-        return ERR_INVALID_ANSWER;
+        return ERR_UNGUELTIGE_ANTWORT;
     }
 
 // Passenden Fragensatz suchen
-        Fragensatz *satz = find_fragensatz(sammlung,felder[0]);
+        Fragensatz *satz = finde_fragensatz(sammlung,felder[0]);
 
 
  // Thema existiert noch nicht
@@ -203,7 +203,7 @@ if (datei == NULL) {
             if (sammlung->anzahl_fragensaetze >= MAX_FRAGENSATZ) {
                 fprintf(stderr, "Fehler: Maximale Anzahl an Themen erreicht.\n");
                 fclose(datei);
-                return ERR_MAX_THEMES;
+                return ERR_MAX_THEMEN;
             }
 
             satz = &sammlung->saetze[sammlung->anzahl_fragensaetze];

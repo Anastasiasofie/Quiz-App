@@ -10,11 +10,11 @@ typedef struct {
     int aktuelle_frage;
     int richtige_antworten;
 } Runde;
+
 //Wunsch der Rundenlänge <= 0 oder > verfügbar. Dann alle FRagen
 Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsch);
 
 //Nächste Frage oder NULL, wenn RUnde beendet ist
-
 const Frage *runde_naechste(const Runde *r);
 
 int runde_antwort(Runde *r, int auswahl);
