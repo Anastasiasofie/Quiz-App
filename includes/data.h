@@ -1,7 +1,7 @@
 //Wird von allen  Modulen verwendet
 
-#ifndef DATEN_H
-#define DATEN_H
+#ifndef DATA_H
+#define DATA_H
 
 //Structs für die Fragen und Fragensätze
 
@@ -22,11 +22,10 @@ typedef enum {
     ERR_SCHREIBEN,      //Datei konnte nicht geschrieben werden
     ERR_KEIN_THEMA,     //Thema nicht vorhanden
     ERR_PARAMETER,      //ungültiger Funktionsaufruf
-    ERR_FILE,           //Datei konnte nicht geöffnet werden
-    ERR_LINE_TOO_LONG,  //Zeile in CSV Datei zu lang
-    ERR_INVALID_QUESTION, //Ungültige Frage in CSV Datei    
-    ERR_INVALID_ANSWER,  //Ungültige richtige Antwort in CSV Datei
-    ERR_MAX_THEMES,      //Maximale Anzahl an Themen erreicht
+    ERR_ZEILE_ZU_LANG,  //Zeile in CSV Datei zu lang
+    ERR_UNGUELTIGE_FRAGE, //Ungültige Frage in CSV Datei    
+    ERR_UNGUELTIGE_ANTWORT,  //Ungültige richtige Antwort in CSV Datei
+    ERR_MAX_THEMEN,      //Maximale Anzahl an Themen erreicht
     ERR_MAX_FRAGEN,      //Maximale Anzahl an Fragen erreicht
 }Status;
 

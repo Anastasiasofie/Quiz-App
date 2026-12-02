@@ -12,15 +12,15 @@
 extern "C" {
 #endif
 
-FILE *open_csv(const char *dateiname);
+FILE *csv_oeffnen(const char *dateiname);
 
-int parse_csv_line(const char *zeile, char felder[][MAX_TEXT], int max_felder);
+int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_felder);
 
-int validate_question(char felder[][MAX_TEXT], int anzahl_felder);
+int frage_pruefen(char felder[][MAX_TEXT], int anzahl_felder);
 
-int parse_correct_answer(const char *richtige_Antwort);
+int richtige_antwort_umwandeln(const char *richtige_Antwort);
 
-Fragensatz *find_fragensatz(Fragensammlung *sammlung, const char *thema);
+Fragensatz *finde_fragensatz(Fragensammlung *sammlung, const char *thema);
 
 Status import_csv(const char *dateiname, Fragensammlung *sammlung);
 
