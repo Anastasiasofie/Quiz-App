@@ -19,8 +19,10 @@ const Frage *runde_naechste(const Runde *r);
 
 int runde_antwort(Runde *r, int auswahl);
 
-int runde_beendet(const Runde *r);
+int runde_beenden(const Runde *r);
+
 double runde_prozent(const Runde *r);
+
 void runde_freigeben(Runde *r);
 
 #endif

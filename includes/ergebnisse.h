@@ -3,6 +3,7 @@
 #ifndef ERGEBNISSE_H
 #define ERGEBNISSE_H
 
+#include <stdio.h>
 #include "data.h"
 
 

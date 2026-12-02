@@ -5,6 +5,7 @@
 #define IMPORT_H
 
 #define MAX_TEXT 256
+#include "data.h"
 
 
 #ifdef __cplusplus     // Damit kann man die Funktionen auch in C++ verwenden, da C++ die Namensveränderung (Name Mangling) verwendet. Mit extern "C" wird das verhindert.
@@ -21,7 +22,7 @@ int parse_correct_answer(const char *richtige_Antwort);
 
 Fragensatz *find_fragensatz(Fragensammlung *sammlung, const char *thema);
 
-int import_csv(const char *dateiname, Fragensammlung *sammlung);
+Status import_csv(const char *dateiname, Fragensammlung *sammlung);
 
 #ifdef __cplusplus
 }

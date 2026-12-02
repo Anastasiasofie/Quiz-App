@@ -66,10 +66,11 @@ int ui_hauptmenue(void)
     printf("================================\n");
     printf("1. Quiz starten\n");
     printf("2. Themen anzeigen\n");
-    printf("3. Beenden\n");
+    printf("3. Verlauf anzeigen\n");  
+    printf("4. Beenden\n");
     printf("================================\n");
 
-    if (!ui_lesen_zahl("Ihre Auswahl: ", 1, 3, &wahl)) {
+    if (!ui_lesen_zahl("Ihre Auswahl: ", 1, 4, &wahl)) {
         return -1;
     }
 

@@ -38,7 +38,7 @@ Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis, cha
     return OK;
 }
 
-Status ergebniss_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse, char *meldung, size_t meldung_anzahl)
+Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse, char *meldung, size_t meldung_anzahl)
 {
     if (!dateiname || !ergebnisse || !anzahl_ergebnisse || !meldung || meldung_anzahl == 0){
         return ERR_PARAMETER;

@@ -2,7 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "fragen.h"
+#include "data.h"
+#include "quiz.h"
 
 Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsch)
 
@@ -12,20 +13,23 @@ Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsc
 
     memset(r, 0, sizeof *r);
 
-    int verfuegbar = katalog_anzahl_thema(k, thema);
-    if (verfuegbar == 0);
+    int verfuegbar = k->anzahl_fragen;
+    if (verfuegbar == 0) {
         return ERR_KEIN_THEMA;
-        if (wunsch <=0 || wunsch > verfuegbar)
-            wunsch = verfuegbar;
+    }
+   if (wunsch <= 0 || wunsch > verfuegbar) {
+    return ERR_PARAMETER;
+}
 
     const Frage **kandidaten = malloc((size_t)verfuegbar * sizeof *kandidaten);
     if (!kandidaten)
         return ERR_SPEICHER;
 
-    int n=0;
-    for (int i=0 ; i < k->anzahl_fragen; i++)
-        if (strcmp(k->thema, thema)==0)
-        kandidaten[n++] = &k->fragen[i];
+    int n = 0;
+
+    for (int i = 0; i < k->anzahl_fragen; i++) {
+    kandidaten[n++] = &k->fragen[i];
+    }
 
     for (int i = 0; i < wunsch; i++) {
         int j = i + rand() % (n-i);
@@ -42,12 +46,12 @@ Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsc
 
 const Frage *runde_naechste(const Runde *r)
 {
-    if (!r || r->aktuelle_frage >= r->aktuelle_frage)
+    if (!r || r->aktuelle_frage >= r->anzahl_fragen)
     return NULL;
     return r->fragen[r->aktuelle_frage];
 }
 
-int runde_antworten(Runde *r, int auswahl)
+int runde_antwort(Runde *r, int auswahl)
 {
     if (!r || r->aktuelle_frage >= r->anzahl_fragen || auswahl < 0 || auswahl >= MAX_ANTWORTEN)
     return -1;

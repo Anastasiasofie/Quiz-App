@@ -21,7 +21,13 @@ typedef enum {
     ERR_SPEICHER,       //malloc, realloc fehlerhaft
     ERR_SCHREIBEN,      //Datei konnte nicht geschrieben werden
     ERR_KEIN_THEMA,     //Thema nicht vorhanden
-    ERR_PARAMETER       //ungültiger Funktionsaufruf
+    ERR_PARAMETER,      //ungültiger Funktionsaufruf
+    ERR_FILE,           //Datei konnte nicht geöffnet werden
+    ERR_LINE_TOO_LONG,  //Zeile in CSV Datei zu lang
+    ERR_INVALID_QUESTION, //Ungültige Frage in CSV Datei    
+    ERR_INVALID_ANSWER,  //Ungültige richtige Antwort in CSV Datei
+    ERR_MAX_THEMES,      //Maximale Anzahl an Themen erreicht
+    ERR_MAX_FRAGEN,      //Maximale Anzahl an Fragen erreicht
 }Status;
 
 typedef struct {

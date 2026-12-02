@@ -1,4 +1,5 @@
 #include "import.h"
+#include "data.h" 
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -123,16 +124,18 @@ Fragensatz *find_fragensatz(Fragensammlung *sammlung, const char *thema) {
     return NULL;
 }
 
-int import_csv(const char *dateiname, Fragensammlung *sammlung) {
+Status import_csv(const char *dateiname, Fragensammlung *sammlung) {
 
 if (dateiname == NULL || sammlung == NULL) {
-    return 0;}
+    return ERR_PARAMETER;
+}
 
 FILE *datei = open_csv(dateiname); 
 
 if (datei == NULL) {
         fprintf(stderr, "Fehler: CSV-Datei konnte nicht geöffnet werden.\n");
-        return 0;};
+        return ERR_FILE;
+}
 
 // Maximale Länge einer Zeile:
 // 7 Felder mit jeweils maximal MAX_TEXT - 1 Zeichen,
@@ -169,7 +172,7 @@ if (datei == NULL) {
     if (strchr(zeile, '\n') == NULL && !feof(datei)) {
         fprintf(stderr, "Fehler: Zeile %d ist zu lang.\n", zeilennummer);
         fclose(datei);
-        return 0;
+        return ERR_LINE_TOO_LONG;
     }
 
     // CSV-Zeile aufteilen
@@ -178,7 +181,7 @@ if (datei == NULL) {
     if (!validate_question(felder, anzahl_felder)) {
         fprintf(stderr, "Fehler: Ungültige Frage in Zeile %d.\n", zeilennummer);
         fclose(datei);
-        return 0;
+        return ERR_INVALID_QUESTION;
     }
 
     // Richtige Antwort überprüfen
@@ -187,7 +190,7 @@ if (datei == NULL) {
     if (richtige_antwort == -1) {
         fprintf(stderr, "Fehler: Ungültige richtige Antwort in Zeile %d.\n", zeilennummer);
         fclose(datei);
-        return 0;
+        return ERR_INVALID_ANSWER;
     }
 
 // Passenden Fragensatz suchen
@@ -200,7 +203,7 @@ if (datei == NULL) {
             if (sammlung->anzahl_fragensaetze >= MAX_FRAGENSATZ) {
                 fprintf(stderr, "Fehler: Maximale Anzahl an Themen erreicht.\n");
                 fclose(datei);
-                return 0;
+                return ERR_MAX_THEMES;
             }
 
             satz = &sammlung->saetze[sammlung->anzahl_fragensaetze];
@@ -217,7 +220,7 @@ if (datei == NULL) {
             fprintf(stderr, "Fehler: Zu viele Fragen für das Thema %s.\n",
                    satz->thema);
             fclose(datei);
-            return 0;
+            return ERR_MAX_FRAGEN;
         }
 
         // Neue Frage anlegen
@@ -243,6 +246,6 @@ if (datei == NULL) {
     
     fclose(datei);
 
-    return 1;
+    return OK;
 }
 
