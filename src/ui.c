@@ -66,7 +66,7 @@ int ui_hauptmenue(void)
     printf("================================\n");
     printf("1. Quiz starten\n");
     printf("2. Themen anzeigen\n");
-    printf("3. Verlauf anzeigen\n");  
+    printf("3. Verlauf anzeigen\n"); 
     printf("4. Beenden\n");
     printf("================================\n");
 
@@ -149,7 +149,7 @@ if (f == NULL) {
             if(antwort >= '1' && antwort <= '4') {
                 return antwort - '1';
             }
-            ui_fehler("Ungültige Eingabe, bitte A, B, C oder D eingeben.");
+            ui_fehler("Ungültige Eingabe, bitte eine Zahl von 1-4 oder einen Buchstaben von A-D eingeben.");
         }
     }
 }
