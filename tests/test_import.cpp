@@ -1,6 +1,6 @@
-#define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 #include "import.h"
+
 #include <string.h>
 #include <fstream>
 #include <cstdio>

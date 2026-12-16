@@ -60,13 +60,13 @@ int runde_antwort(Runde *r, int auswahl)
     return ok;
 }
 
-//Rudnde Beenden und Speichern
+//Runde Beenden und Speichern
 int runde_beenden(const Runde *r)
 {
     return r->aktuelle_frage >= r-> anzahl_fragen;
 }
 //Prozentuale Richtigkeit berechnen
-double runde_prozente(const Runde *r)
+double runde_prozent(const Runde *r)
 {
     return r->anzahl_fragen ? 100.0 * r->richtige_antworten / r->anzahl_fragen :0.0;
 }
