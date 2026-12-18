@@ -264,14 +264,15 @@ TEST_CASE("finde_fragensatz gibt den richtigen Fragensatz zurück", "[finde_frag
 //Integrationstest für import_csv
 
 // Test 1: Erfolgreicher Import mit mehreren Themen
-TEST_CASE("CSV-Datei wird korrekt importiert", "[import_csv]") {
+TEST_CASE("CSV-Datei wird korrekt importiert und erweitert", "[import_csv]") {
 
     const char *dateiname = "docs/fragen.csv";
 
-    Fragensammlung *sammlung = (Fragensammlung *)calloc(1, sizeof(Fragensammlung));
+    Fragensammlung *sammlung =(Fragensammlung *)calloc(1, sizeof(Fragensammlung));
 
     REQUIRE(sammlung != NULL);
 
+    // 1. Standardfragen importieren
     REQUIRE(import_csv(dateiname, sammlung) == OK);
 
     // Zwei Themen müssen vorhanden sein
@@ -283,20 +284,47 @@ TEST_CASE("CSV-Datei wird korrekt importiert", "[import_csv]") {
     REQUIRE(allgemeinwissen != NULL);
     REQUIRE(allgemeinwissen->anzahl_fragen == 8);
 
-    REQUIRE(strcmp(allgemeinwissen->fragen[0].antworten[1],"Canberra") == 0);
-
-    REQUIRE(allgemeinwissen->fragen[0].richtige_antwort == 1);
+    CHECK(strcmp(allgemeinwissen->fragen[0].antworten[1], "Canberra") == 0);
+    CHECK(allgemeinwissen->fragen[0].richtige_antwort == 1);
 
     // Zweites Thema überprüfen
     Fragensatz *programmieren = finde_fragensatz(sammlung, "C-Programmierung");
 
     REQUIRE(programmieren != NULL);
     REQUIRE(programmieren->anzahl_fragen == 8);
+    CHECK(programmieren->fragen[0].richtige_antwort == 2);
 
-    REQUIRE(programmieren->fragen[0].richtige_antwort == 2);
 
+    // 2. Eigene CSV-Datei erstellen
+    const char *eigene_datei = "test_eigene_fragen.csv";
+
+    {
+        std::ofstream datei(eigene_datei);
+
+        datei << "Thema;Frage;Antwort A;Antwort B;Antwort C;Antwort D;Richtige Antwort\n";
+        datei << "Allgemeinwissen;Wie viele Beine hat eine Spinne?;6;8;10;12;B\n";
+        datei << "Weltraum;Welcher Planet ist der Sonne am naechsten?;Venus;Mars;Merkur;Jupiter;C\n";
+    }
+
+    // 3. Eigene Fragen zusätzlich importieren
+    REQUIRE(import_csv(eigene_datei, sammlung) == OK);
+
+    // 4. Prüfen, ob die bestehende Frageanzahl erhöht wurde
+    CHECK(allgemeinwissen->anzahl_fragen == 9);
+
+    // 5. Prüfen, ob ein neues Thema angelegt wurde
+    CHECK(sammlung->anzahl_fragensaetze == 3);
+
+    Fragensatz *weltraum = finde_fragensatz(sammlung, "Weltraum");
+
+    REQUIRE(weltraum != NULL);
+    CHECK(weltraum->anzahl_fragen == 1);
+
+    // Aufräumen
     free(sammlung);
+    std::remove(eigene_datei);
 }
+
 
 // Test 2: Fehlende Datei erkennen
 TEST_CASE("Fehlende CSV-Datei wird erkannt", "[import_csv]") {
