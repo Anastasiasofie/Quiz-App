@@ -70,3 +70,19 @@ Fragensammlung -> Fragensatz -> Frage
 ## 5.Unit tests Aufbau
 
 ("Testfall", "[Funktionsname]")
+
+## Makefile
+
+Für das Kompilieren und Ausführen des Projekts wurde eine Makefile angelegt
+
+Folgende Befehle stehen zur Verfügung:
+
+| Befehl | Funktion |
+|---|---|
+| `make` | Kompiliert und startet die automatisierten Tests. |
+| `make test` | Kompiliert und führt alle automatisierten Tests aus. |
+| `make quiz` | Kompiliert die Quiz-Anwendung. |
+| `make start` | Startet die kompilierte Quiz-Anwendung. |
+| `make clean` | Löscht den Build-Ordner und alle darin erzeugten Dateien. |
+
+Die erzeugten Programm- und Testdateien werden im Ordner `build/` abgelegt.

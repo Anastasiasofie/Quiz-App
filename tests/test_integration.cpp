@@ -204,7 +204,6 @@ TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden","[in
 }
 
 //Integrationstest: Quizlogik + Ergebnisse
-// Integrationstest: Quizlogik + Ergebnisspeicherung
 
 TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden","[integration][quiz][ergebnisse]") {
 
