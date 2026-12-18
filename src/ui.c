@@ -136,20 +136,26 @@ if (f == NULL) {
     }
 
     for (;;) {
-        printf("Ihre Antwort (A-D): ");
+       printf("Ihre Antwort (A-D) oder Q zum Abbrechen: ");
         fflush(stdout);
         if (!ui_lese_zeile(puffer, sizeof(puffer))) {
             return -1;
         }
         if (strlen(puffer) == 1) {
             char antwort = (char)toupper((unsigned char)puffer[0]);
+
+            if (antwort == 'Q') {
+            return -2;
+            }
+
             if (antwort >= 'A' && antwort <= 'D') {
                 return antwort - 'A';
             }
+            
             if(antwort >= '1' && antwort <= '4') {
                 return antwort - '1';
             }
-            ui_fehler("Ungültige Eingabe, bitte eine Zahl von 1-4 oder einen Buchstaben von A-D eingeben.");
+            ui_fehler("Bitte A-D, 1-4 oder Q zum Abbrechen eingeben.");
         }
     }
 }
