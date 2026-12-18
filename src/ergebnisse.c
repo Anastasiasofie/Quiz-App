@@ -16,46 +16,43 @@ void ergebnis_Zeitstempel(char datum[DATUM_LEN]) {
     }
 }
 
-Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis, char *meldung, size_t meldung_anzahl) {
+Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis) {
     
-    if (!dateiname || !ergebnis || !meldung || meldung_anzahl == 0) {
+    if (!dateiname || !ergebnis ) {
         return ERR_PARAMETER;
     }
 
-    meldung[0] = '\0';
-
     FILE *datei = fopen(dateiname, "a");
     if (!datei) {
-        snprintf(meldung, meldung_anzahl, "Fehler beim Öffnen der Datei: %s", strerror(errno));
         return ERR_SCHREIBEN;
     }
 
     int geschrieben = fprintf(datei, "%s;%s;%d;%d\n", ergebnis->datum, ergebnis->thema, ergebnis->richtig, ergebnis->gesamt);
     if (fclose(datei) != 0 || geschrieben < 0) {
-        snprintf(meldung, meldung_anzahl, "Schreiben in '%s' ist fehlgeschlagen", dateiname);
         return ERR_SCHREIBEN;
     }
 
     return OK;
 }
 
-Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse, char *meldung, size_t meldung_anzahl)
+Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse)
 {
-    if (!dateiname || !ergebnisse || !anzahl_ergebnisse || !meldung || meldung_anzahl == 0){
+    if (!dateiname || !ergebnisse || !anzahl_ergebnisse ){
         return ERR_PARAMETER;
     }
 
-    meldung[0] = '\0';
     *ergebnisse = NULL;
     *anzahl_ergebnisse = 0;
 
-    FILE *datei = fopen(dateiname, "r");
-    if (!datei) {
-        if (errno == ENOENT)
-            return OK;
-        snprintf(meldung, meldung_anzahl, "Ergebnissdatei '%s' ist nicht Lesbar (%s)", dateiname, strerror(errno));
-        return ERR_DATEI_FEHLT;
-    }
+FILE *datei = fopen(dateiname, "r");
+
+        if (!datei) {
+        if (errno == ENOENT) {
+        return OK;
+        }
+
+        return ERR_DATEI_LESEN;
+        }
 
     int kap = 0;
     Ergebnis *liste = NULL;
@@ -77,7 +74,6 @@ Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzah
                 free(liste);
                 fclose(datei);
                 *anzahl_ergebnisse = 0;
-                snprintf(meldung, meldung_anzahl, "Nicht genug Speicher");
                 return ERR_SPEICHER;
             }
             liste = neu_liste;

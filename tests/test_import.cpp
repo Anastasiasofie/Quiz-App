@@ -418,3 +418,27 @@ TEST_CASE("CSV ignoriert Kopfzeile Kommentare und Leerzeilen", "[import_csv]") {
     free(sammlung);
     std::remove(dateiname);
 }
+
+
+// Test 6: Leere CSV-Datei erkennen
+TEST_CASE("Leere CSV-Datei wird erkannt", "[import_csv]") {
+
+    const char *dateiname = "test_leer.csv";
+
+    // Eine leere CSV-Datei erstellen
+    {
+        std::ofstream datei(dateiname);
+    }
+
+    Fragensammlung *sammlung =
+        (Fragensammlung *)calloc(1, sizeof(Fragensammlung));
+
+    REQUIRE(sammlung != NULL);
+
+    // Import muss ERR_DATEI_LEER zurückgeben
+    REQUIRE(import_csv(dateiname, sammlung) == ERR_DATEI_LEER);
+
+    // Aufräumen
+    free(sammlung);
+    std::remove(dateiname);
+}

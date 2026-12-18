@@ -13,7 +13,7 @@ Status runde_starten(Runde *r, const Fragensatz *k, const char *thema, int wunsc
 
     int verfuegbar = k->anzahl_fragen;
     if (verfuegbar == 0) {
-        return ERR_KEIN_THEMA;
+        return ERR_KEINE_FRAGEN;
     }
    if (wunsch <= 0 || wunsch > verfuegbar) {
     return ERR_PARAMETER;
