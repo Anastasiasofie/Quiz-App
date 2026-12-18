@@ -230,12 +230,6 @@ if (datei == NULL) {
         satz->anzahl_fragen++;
         importierte_fragen++;
     }
-    if (importierte_fragen == 1) {
-    printf("1 Frage erfolgreich importiert.\n");
-    } 
-    else {
-    printf("%d Fragen erfolgreich importiert.\n", importierte_fragen);
-    }
     
     fclose(datei);
 
