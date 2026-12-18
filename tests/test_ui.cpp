@@ -1,8 +1,5 @@
-#define CATCH_CONFIG_MAIN
 #include "catch.hpp"
-
 #include "ui.h"
-#include "data.h"
 
 #include <cstdio>
 #include <cstring>

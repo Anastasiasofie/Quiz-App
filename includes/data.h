@@ -3,8 +3,6 @@
 #ifndef DATA_H
 #define DATA_H
 
-//Structs für die Fragen und Fragensätze
-
 #define MAX_TEXT 256    //Länge Fragen / Antworttext
 #define MAX_FRAGEN 64   //Länge Fragen / Antworttext
 #define MAX_THEMA 64    //Länge eines Themennamens
@@ -29,7 +27,11 @@ typedef enum {
     ERR_MAX_FRAGEN,      //Maximale Anzahl an Fragen erreicht
 }Status;
 
+
+//Structs für die Fragen und Fragensätze
+
 typedef struct {
+
     char frage[MAX_TEXT];
 
     char antworten[MAX_ANTWORTEN][MAX_TEXT];
@@ -40,13 +42,14 @@ typedef struct {
 
 
 typedef struct {
+    
     Frage fragen[MAX_FRAGEN];
 
     char thema[MAX_TEXT];
 
     int anzahl_fragen;
 
-    int kapazitaet;
+    int kapazitaet;   //vielleicht überflüssig
 
     int uebersprungen;
 
@@ -55,6 +58,7 @@ typedef struct {
 } Fragensatz;
 
 typedef struct {
+
     Fragensatz saetze[MAX_FRAGENSATZ];
 
     int anzahl_fragensaetze;
@@ -63,6 +67,7 @@ typedef struct {
 
 
 typedef struct {
+
     char datum[DATUM_LEN];
 
     char thema[MAX_TEXT];
