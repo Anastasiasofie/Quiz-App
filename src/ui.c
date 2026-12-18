@@ -180,3 +180,72 @@ void ui_verlauf_anzeigen(const Ergebnis *ergebnisse, int anzahl)
         printf("%2d) Thema: %-30s | Richtig: %2d | Gesamt: %2d\n", i + 1, ergebnisse[i].thema, ergebnisse[i].richtig, ergebnisse[i].gesamt);
     }
 }
+
+void ui_status_fehler(Status status)
+{
+    switch (status) {
+
+        case OK:
+            break;
+
+        case ERR_DATEI_FEHLT:
+            ui_fehler("Die angegebene Datei wurde nicht gefunden.");
+            break;
+
+        case ERR_DATEI_LEER:
+            ui_fehler("Die Datei enthaelt keine Fragen.");
+            break;
+
+        case ERR_DATEI_LESEN:
+            ui_fehler("Die gespeicherten Ergebnisse konnten nicht gelesen werden.");
+            break;
+
+        case ERR_SPEICHER:
+            ui_fehler("Es ist leider ein Fehler aufgetreten. Bitte versuchen Sie es erneut.");
+            break;
+
+        case ERR_SCHREIBEN:
+            ui_fehler("Die Ergebnisse konnten nicht gespeichert werden.");
+            break;
+
+        case ERR_PARAMETER:
+            ui_fehler("Die Eingabe konnte nicht verarbeitet werden. Bitte versuchen Sie es erneut.");
+            break;
+
+        case ERR_ZEILE_ZU_LANG:
+            ui_fehler("Eine Zeile in der CSV-Datei ist zu lang.");
+            break;
+
+        case ERR_UNGUELTIGE_FRAGE:
+            ui_fehler("Eine Frage in der CSV-Datei ist leer oder ungueltig.");
+            break;
+
+        case ERR_UNGUELTIGES_THEMA:
+            ui_fehler("Ein Themenname in der CSV-Datei fehlt oder ist ungueltig.");
+            break;
+
+        case ERR_KEINE_FRAGEN:
+            ui_fehler("Das ausgewaehlte Thema enthält keine Fragen.");
+            break;
+
+        case ERR_UNGUELTIGE_ANTWORT:
+            ui_fehler("Eine Antwortmoeglichkeit oder die Kennzeichnung der richtigen Antwort ist ungueltig.");
+            break;
+
+        case ERR_FORMAT:
+            ui_fehler("Die CSV-Datei hat ein ungueltiges Format. Bitte ueberpruefen Sie den Aufbau der Datei.");
+            break;
+
+        case ERR_MAX_THEMEN:
+            ui_fehler("Es koennen keine weiteren Themen hinzugefuegt werden. Die maximale Anzahl wurde erreicht.");
+            break;
+
+        case ERR_MAX_FRAGEN:
+            ui_fehler("Fuer dieses Thema koennen keine weiteren Fragen hinzugefuegt werden. Die maximale Anzahl wurde erreicht.");
+            break;
+
+        default:
+            ui_fehler("Ein unbekannter Fehler ist aufgetreten.");
+            break;
+    }
+}

@@ -15,16 +15,18 @@ typedef enum {
     OK = 0,
     ERR_DATEI_FEHLT,     //Datei existiert nicht
     ERR_DATEI_LEER,     //Datei enthält keine Frage
-    ERR_FORMAT,         //Datei hat ungültiges Format
+    ERR_DATEI_LESEN,    //Datei konnte nicht gelesen werden
     ERR_SPEICHER,       //malloc, realloc fehlerhaft
     ERR_SCHREIBEN,      //Datei konnte nicht geschrieben werden
-    ERR_KEIN_THEMA,     //Thema nicht vorhanden
     ERR_PARAMETER,      //ungültiger Funktionsaufruf
     ERR_ZEILE_ZU_LANG,  //Zeile in CSV Datei zu lang
-    ERR_UNGUELTIGE_FRAGE, //Ungültige Frage in CSV Datei    
+    ERR_UNGUELTIGE_FRAGE, //Ungültige Frage in CSV Datei
+    ERR_UNGUELTIGES_THEMA,  //Ungültiges Thema in CSV Datei
     ERR_UNGUELTIGE_ANTWORT,  //Ungültige richtige Antwort in CSV Datei
+    ERR_FORMAT,          //Ungültiges Format in CSV Datei
     ERR_MAX_THEMEN,      //Maximale Anzahl an Themen erreicht
     ERR_MAX_FRAGEN,      //Maximale Anzahl an Fragen erreicht
+    ERR_KEINE_FRAGEN,     // Ausgewähltes Thema enthält keine Fragen
 }Status;
 
 

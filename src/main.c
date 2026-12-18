@@ -14,9 +14,14 @@
 
 static void quiz_spielen(const Fragensatz *satz)
 {
-    if (satz == NULL || satz->anzahl_fragen <= 0) {
-        ui_fehler("Keine Fragen für dieses Thema vorhanden.");
-        return;
+    if (satz == NULL) {
+    ui_fehler("Es konnte kein Thema zum Spielen ausgewählt werden.");
+    return;
+    }
+
+    if (satz->anzahl_fragen <= 0) {
+    ui_status_fehler(ERR_KEINE_FRAGEN);
+    return;
     }
 
     int wunsch;
@@ -32,7 +37,7 @@ static void quiz_spielen(const Fragensatz *satz)
     Status s = runde_starten(&r, satz, satz->thema, wunsch);
 
     if (s != OK) {
-        ui_fehler("Die Quizrunde konnte nicht gestartet werden.");
+        ui_status_fehler(s);
         return;
     }
 
@@ -69,11 +74,10 @@ static void quiz_spielen(const Fragensatz *satz)
     neu.gesamt = r.anzahl_fragen;
 
     // Ergebnis dauerhaft speichern
-    char meldung[MAX_MELDUNG];
+    Status status = ergebnisse_speichern(STANDARD_ERGEBNISSE, &neu);
 
-    if (ergebnisse_speichern(STANDARD_ERGEBNISSE,&neu,meldung,sizeof meldung) != OK)
-    {
-        ui_fehler(meldung);
+    if (status != OK) {
+        ui_status_fehler(status);
     }
     else {
     ui_info("Ergebnis wurde dauerhaft gespeichert.");
@@ -86,10 +90,10 @@ static void quiz_spielen(const Fragensatz *satz)
 static void verlauf_zeigen(const char *erg_pfad){
     Ergebnis *liste;
     int n;
-    char meldung[MAX_MELDUNG];
-    if (ergebnisse_laden(erg_pfad, &liste, &n, meldung, sizeof meldung) != OK)
-    {
-        ui_fehler(meldung);
+    Status status = ergebnisse_laden(erg_pfad, &liste, &n);
+
+    if (status != OK) {
+        ui_status_fehler(status);
         return;
     }
     ui_verlauf_anzeigen(liste, n);
@@ -101,7 +105,7 @@ static int standard_fragen_laden(Fragensammlung *sammlung)
     Status status = import_csv(STANDARD_FRAGEN, sammlung);
 
     if (status != OK) {
-        ui_fehler("Die Standardfragen konnten nicht importiert werden.");
+        ui_status_fehler(status);
         return 0;
     }
 
@@ -131,8 +135,8 @@ static void eigene_fragen_importieren(Fragensammlung *sammlung)
     Status status = import_csv(dateiname, sammlung);
 
     if (status != OK) {
-        ui_fehler("Eigene Fragen konnten nicht importiert werden.");
-        return;
+    ui_status_fehler(status);
+    return;
     }
 
     ui_info("Eigene Fragen wurden erfolgreich hinzugefuegt.");

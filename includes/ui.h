@@ -30,6 +30,8 @@ void ui_ergebnis(int richtig, int gesamt);
 
 void ui_verlauf_anzeigen(const Ergebnis *ergebnisse, int anzahl);
 
+void ui_status_fehler(Status status);
+
 #ifdef __cplusplus
 }
 #endif

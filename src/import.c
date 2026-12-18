@@ -62,21 +62,41 @@ int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_feld
 };
 
 
-int frage_pruefen(char felder[][MAX_TEXT], int anzahl_felder) {
-
-    // Prüfen, ob genau 7 Felder vorhanden sind
-    if (felder == NULL || anzahl_felder != 7) {
+int csv_zeile_pruefen(int anzahl_felder)
+{
+    if (anzahl_felder != 7) {
         return 0;
     }
 
-    // Prüfen, ob alle Felder ausgefüllt sind
-    for (int i = 0; i < anzahl_felder; i++) {
+    return 1;
+}
+
+Status felder_pruefen(char felder[][MAX_TEXT])
+{
+    if (felder == NULL) {
+        return ERR_PARAMETER;
+    }
+
+    // Thema prüfen
+    if (strlen(felder[0]) == 0) {
+        return ERR_UNGUELTIGES_THEMA;
+    }
+
+    // Frage prüfen
+    if (strlen(felder[1]) == 0) {
+        return ERR_UNGUELTIGE_FRAGE;
+    }
+
+    // Antwortmöglichkeiten prüfen
+    for (int i = 2; i <= 5; i++) {
         if (strlen(felder[i]) == 0) {
-            return 0;
+            return ERR_UNGUELTIGE_ANTWORT;
         }
     }
 
-    return 1;
+  //Ob die richtige Antwort gültig ist, wird später in der Funktion import_csv überprüft
+
+    return OK;
 }
 
 
@@ -176,9 +196,24 @@ if (datei == NULL) {
     // CSV-Zeile aufteilen
     int anzahl_felder = csv_zeile_aufteilen(zeile, felder, 7);
 
-    if (!frage_pruefen(felder, anzahl_felder)) {
-        fclose(datei);
-        return ERR_UNGUELTIGE_FRAGE;
+    // Prüfen, ob die Zeile zu lang oder fehlerhaft ist
+    if (anzahl_felder == -1) {
+    fclose(datei);
+    return ERR_FORMAT;
+    }
+
+    // Anzahl der Felder prüfen
+    if (!csv_zeile_pruefen(anzahl_felder)) {
+    fclose(datei);
+    return ERR_FORMAT;
+}
+
+    // Inhalte der einzelnen Felder prüfen
+    Status status = felder_pruefen(felder);
+
+    if (status != OK) {
+    fclose(datei);
+    return status;
     }
 
     // Richtige Antwort überprüfen
@@ -232,6 +267,10 @@ if (datei == NULL) {
     }
     
     fclose(datei);
+
+    if (importierte_fragen == 0) {
+    return ERR_DATEI_LEER;
+}
 
     return OK;
 }
