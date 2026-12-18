@@ -16,7 +16,9 @@ FILE *csv_oeffnen(const char *dateiname);
 
 int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_felder);
 
-int frage_pruefen(char felder[][MAX_TEXT], int anzahl_felder);
+int csv_zeile_pruefen(int anzahl_felder);
+
+Status felder_pruefen(char felder[][MAX_TEXT]);
 
 int richtige_antwort_umwandeln(const char *richtige_Antwort);
 

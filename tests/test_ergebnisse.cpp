@@ -41,9 +41,8 @@ TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]") {
     ergebnis.richtig = 3;
     ergebnis.gesamt = 5;
 
-    char meldung[MAX_MELDUNG] = {};
 
-    CHECK(ergebnisse_speichern(dateiname, &ergebnis, meldung, sizeof(meldung)) == OK);
+    CHECK(ergebnisse_speichern(dateiname, &ergebnis) == OK);
 
     std::ifstream datei(dateiname);
     REQUIRE(datei.is_open());
@@ -59,18 +58,12 @@ TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]") {
 
 TEST_CASE("Ergebnis speichern mit ungültigen Parametern","[ergebnisse_speichern]") {
 
-    Ergebnis ergebnis = {};
-    char meldung[MAX_MELDUNG] = {};
+ Ergebnis ergebnis = {};
 
-    CHECK(ergebnisse_speichern(NULL, &ergebnis,meldung, sizeof(meldung)) == ERR_PARAMETER);
+    CHECK(ergebnisse_speichern(NULL, &ergebnis) == ERR_PARAMETER);
 
-    CHECK(ergebnisse_speichern("test.csv", NULL, meldung, sizeof(meldung)) == ERR_PARAMETER);
-
-    CHECK(ergebnisse_speichern("test.csv", &ergebnis,NULL, sizeof(meldung)) == ERR_PARAMETER);
-
-    CHECK(ergebnisse_speichern("test.csv", &ergebnis,meldung, 0) == ERR_PARAMETER);
+    CHECK(ergebnisse_speichern("test.csv", NULL) == ERR_PARAMETER);
 }
-
 // Unit Tests für ergebnisse_laden
 
 TEST_CASE("Mehrere Ergebnisse erfolgreich laden", "[ergebnisse_laden]") {
@@ -81,9 +74,8 @@ TEST_CASE("Mehrere Ergebnisse erfolgreich laden", "[ergebnisse_laden]") {
 
     Ergebnis *ergebnisse = NULL;
     int anzahl = 0;
-    char meldung[MAX_MELDUNG] = {};
 
-    REQUIRE(ergebnisse_laden(dateiname, &ergebnisse, &anzahl, meldung, sizeof(meldung)) == OK);
+    REQUIRE(ergebnisse_laden(dateiname, &ergebnisse, &anzahl) == OK);
 
     REQUIRE(anzahl == 2);
 
@@ -106,9 +98,8 @@ TEST_CASE("Nicht vorhandene Ergebnisdatei laden", "[ergebnisse_laden]") {
 
     Ergebnis *ergebnisse = NULL;
     int anzahl = 0;
-    char meldung[MAX_MELDUNG] = {};
 
-    CHECK(ergebnisse_laden(dateiname, &ergebnisse, &anzahl, meldung, sizeof(meldung)) == OK);
+    CHECK(ergebnisse_laden(dateiname, &ergebnisse, &anzahl) == OK);
 
     CHECK(ergebnisse == NULL);
     CHECK(anzahl == 0);
@@ -125,10 +116,10 @@ TEST_CASE("Ungültige Ergebniszeilen werden übersprungen", "[ergebnisse_laden]"
         "2026-12-16 12:00;Informatik;2;4\n");
 
     Ergebnis *ergebnisse = NULL;
+    
     int anzahl = 0;
-    char meldung[MAX_MELDUNG] = {};
 
-    REQUIRE(ergebnisse_laden(dateiname, &ergebnisse, &anzahl, meldung, sizeof(meldung)) == OK);
+    REQUIRE(ergebnisse_laden(dateiname, &ergebnisse, &anzahl) == OK);
 
     REQUIRE(anzahl == 2);
 
@@ -143,15 +134,10 @@ TEST_CASE("Ergebnisse laden mit ungültigen Parametern", "[ergebnisse_laden]") {
 
     Ergebnis *ergebnisse = NULL;
     int anzahl = 0;
-    char meldung[MAX_MELDUNG] = {};
 
-    CHECK(ergebnisse_laden(NULL, &ergebnisse, &anzahl,meldung, sizeof(meldung)) == ERR_PARAMETER);
+    CHECK(ergebnisse_laden(NULL, &ergebnisse, &anzahl) == ERR_PARAMETER);
 
-    CHECK(ergebnisse_laden("test.csv", NULL, &anzahl,meldung, sizeof(meldung)) == ERR_PARAMETER);
+    CHECK(ergebnisse_laden("test.csv", NULL, &anzahl) == ERR_PARAMETER);
 
-    CHECK(ergebnisse_laden("test.csv", &ergebnisse, NULL,meldung, sizeof(meldung)) == ERR_PARAMETER);
-
-    CHECK(ergebnisse_laden("test.csv", &ergebnisse, &anzahl, NULL, sizeof(meldung)) == ERR_PARAMETER);
-
-    CHECK(ergebnisse_laden("test.csv", &ergebnisse, &anzahl, meldung, 0) == ERR_PARAMETER);
+    CHECK(ergebnisse_laden("test.csv", &ergebnisse, NULL) == ERR_PARAMETER);
 }

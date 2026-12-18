@@ -236,9 +236,7 @@ TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden","[integration]
     const char* dateiname = "test_integration_ergebnis.csv";
     std::remove(dateiname);
 
-    char meldung[MAX_MELDUNG] = {};
-
-    REQUIRE(ergebnisse_speichern(dateiname, &ergebnis, meldung, sizeof(meldung) ) == OK);
+    REQUIRE(ergebnisse_speichern(dateiname, &ergebnis ) == OK);
 
     // 6. Gespeicherte Datei überprüfen
     FILE* datei = fopen(dateiname, "r");

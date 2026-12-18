@@ -116,52 +116,74 @@ TEST_CASE("Text ist zu lang", "[csv_zeile_aufteilen]") {
     CHECK(csv_zeile_aufteilen(zeile, felder, 2) == -1);
 }
 
+//Unit Tests für csv_zeile_pruefen
 
-// Unit Tests für frage_pruefen
+TEST_CASE("csv_zeile_pruefen prüft die Anzahl der Felder", "[csv_zeile_pruefen]") {
 
-TEST_CASE("gültige Frage", "[frage_pruefen]") {
+    SECTION("Genau sieben Felder") {
+        CHECK(csv_zeile_pruefen(7) == 1);
+    }
 
-    char felder[7][MAX_TEXT] = {
-        "Mathematik",
-        "Was ist 2 + 2?",
-        "Antwort 1",
-        "Antwort 2",
-        "Antwort 3",
-        "Antwort 4",
-        "4"
-    };
+    SECTION("Zu wenige Felder") {
+        CHECK(csv_zeile_pruefen(6) == 0);
+        CHECK(csv_zeile_pruefen(0) == 0);
+    }
 
-    CHECK(frage_pruefen(felder, 7) == 1);
+    SECTION("Zu viele Felder") {
+        CHECK(csv_zeile_pruefen(8) == 0);
+    }
 }
 
-TEST_CASE("ungültige Eingaben", "[frage_pruefen]") {
+// Unit Tests für felder_pruefen
 
-    SECTION("Anzahl der Felder ist kleiner als 7") {
-        char felder[7][MAX_TEXT] = {
-           "Thema", "Frage", "A1", "A2", "A3", "A4", "2"
-        };
+TEST_CASE("felder_pruefen prüft die Pflichtfelder", "[felder_pruefen]") {
 
-        CHECK(frage_pruefen(felder, 6) == 0);
+    char felder[7][MAX_TEXT] = {
+        "Thema",
+        "Frage",
+        "Antwort A",
+        "Antwort B",
+        "Antwort C",
+        "Antwort D",
+        "A"
+    };
+
+    SECTION("Alle Pflichtfelder sind ausgefüllt") {
+        CHECK(felder_pruefen(felder) == OK);
     }
 
-    SECTION("Anzahl der Felder ist größer als 7") {
-        char felder[7][MAX_TEXT] = {
-            "Thema", "Frage", "A1", "A2", "A3", "A4", "2"
-        };
-
-        CHECK(frage_pruefen(felder, 8) == 0);
+    SECTION("Thema fehlt") {
+        strcpy(felder[0], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGES_THEMA);
     }
 
-    SECTION("Felder-Pointer ist NULL") {
-        CHECK(frage_pruefen(NULL, 7) == 0);
+    SECTION("Frage fehlt") {
+        strcpy(felder[1], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_FRAGE);
     }
 
-    SECTION("Ein Feld ist leer") {
-        char felder[7][MAX_TEXT] = {
-            "Thema", "Frage", "A1", "", "A3", "A4", "2"
-        };
+    SECTION("Antwort A fehlt") {
+        strcpy(felder[2], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
+    }
 
-        CHECK(frage_pruefen(felder, 7) == 0);
+    SECTION("Antwort B fehlt") {
+        strcpy(felder[3], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
+    }
+
+    SECTION("Antwort C fehlt") {
+        strcpy(felder[4], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
+    }
+
+    SECTION("Antwort D fehlt") {
+        strcpy(felder[5], "");
+        CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
+    }
+
+    SECTION("Null-Zeiger wird übergeben") {
+        CHECK(felder_pruefen(nullptr) == ERR_PARAMETER);
     }
 }
 
@@ -359,7 +381,7 @@ TEST_CASE("Fehlerhafte CSV-Zeile wird erkannt", "[import_csv]") {
 
     REQUIRE(sammlung != NULL);
 
-    REQUIRE(import_csv(dateiname, sammlung) == ERR_UNGUELTIGE_FRAGE);
+    REQUIRE(import_csv(dateiname, sammlung) == ERR_FORMAT);
 
     free(sammlung);
     std::remove(dateiname);

@@ -52,7 +52,7 @@ TEST_CASE("Leeren Fragensatz erkennen", "[runde_starten]") {
     Fragensatz satz = {};
     Runde r = {};
 
-    REQUIRE(runde_starten(&r, &satz, "Programmierung", 1) == ERR_KEIN_THEMA);
+REQUIRE(runde_starten(&r, &satz, "Programmierung", 1) == ERR_KEINE_FRAGEN);
 }
 
 TEST_CASE("Ungültige Parameter erkennen", "[runde_starten]") {
