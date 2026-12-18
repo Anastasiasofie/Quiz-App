@@ -10,7 +10,7 @@
 #include "ui.h"
 
 #define STANDARD_FRAGEN "docs/fragen.csv"
-#define STANDARD_ERGEBNISSE "docs/ergebnisse.csv"   //Docs statt data
+#define STANDARD_ERGEBNISSE "docs/ergebnisse.csv"  
 
 static void quiz_spielen(const Fragensatz *satz)
 {
@@ -83,7 +83,6 @@ static void quiz_spielen(const Fragensatz *satz)
 }
 
 
-
 static void verlauf_zeigen(const char *erg_pfad){
     Ergebnis *liste;
     int n;
@@ -97,6 +96,47 @@ static void verlauf_zeigen(const char *erg_pfad){
     free(liste);
 }
 
+static int standard_fragen_laden(Fragensammlung *sammlung)
+{
+    Status status = import_csv(STANDARD_FRAGEN, sammlung);
+
+    if (status != OK) {
+        ui_fehler("Die Standardfragen konnten nicht importiert werden.");
+        return 0;
+    }
+
+    return 1;
+}
+
+static void eigene_fragen_importieren(Fragensammlung *sammlung)
+{
+    char dateiname[MAX_TEXT];
+
+    printf("\n====================================\n");
+    printf("        EIGENE FRAGEN IMPORTIEREN\n");
+    printf("====================================\n\n");
+
+    printf("Pfad zur eigenen CSV-Datei: ");
+
+    if (!ui_lese_zeile(dateiname, sizeof(dateiname))) {
+        ui_fehler("Dateipfad konnte nicht gelesen werden.");
+        return;
+    }
+
+    if (dateiname[0] == '\0') {
+        ui_fehler("Kein Dateipfad angegeben.");
+        return;
+    }
+
+    Status status = import_csv(dateiname, sammlung);
+
+    if (status != OK) {
+        ui_fehler("Eigene Fragen konnten nicht importiert werden.");
+        return;
+    }
+
+    ui_info("Eigene Fragen wurden erfolgreich hinzugefuegt.");
+}
 
 int main(int argc, char **argv)
 {  
@@ -106,11 +146,7 @@ int main(int argc, char **argv)
      int wahl;
     
      static Fragensammlung sammlung = {0};
-
-   if (import_csv(STANDARD_FRAGEN, &sammlung) != OK) {
-    ui_fehler("Fragen konnten nicht importiert werden.");
-    return 1;
-}
+     int fragen_geladen = 0;
 
     // Hauptmenü
     do
@@ -120,7 +156,13 @@ int main(int argc, char **argv)
         switch (wahl)
         {
             case 1:
-            {
+            {   if (!fragen_geladen) {
+            if (!standard_fragen_laden(&sammlung)) {
+                break;
+            }
+            fragen_geladen = 1;
+            }
+
                 // Thema auswählen
                 int t = ui_themen_wahl(&sammlung);
 
@@ -134,16 +176,33 @@ int main(int argc, char **argv)
             }
 
             case 2:
+            if (!fragen_geladen) {
+            if (!standard_fragen_laden(&sammlung)) {
+            break;
+            }
+            fragen_geladen = 1;
+            }
+        
                 // Alle Themen anzeigen
                 ui_themen_anzeigen(&sammlung);
                 break;
-
             case 3:
                 // Gespeicherten Verlauf anzeigen
                 verlauf_zeigen(STANDARD_ERGEBNISSE);
                 break;
-
             case 4:
+                   if (!fragen_geladen) {
+                if (!standard_fragen_laden(&sammlung)) {
+                break;
+            }
+            fragen_geladen = 1;
+            }       
+
+        eigene_fragen_importieren(&sammlung);
+        break;
+
+
+            case 5:
                 // Programm beenden
                 ui_info("Quiz-App wird beendet.");
                 break;
@@ -153,7 +212,7 @@ int main(int argc, char **argv)
                 break;
         }
 
-    } while (wahl != 4);
+    } while (wahl != 5);
 
     return 0;
 }
