@@ -7,17 +7,18 @@
 #include "data.h"
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
-//Hängt ein ERgbenis an eine CSV Datei an, gibt 0 bei Fehler zurück, sonst 1
-Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis);
+    // Hängt ein ERgbenis an eine CSV Datei an, gibt 0 bei Fehler zurück, sonst 1
+    Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis);
 
-//Lädt alle gespeicherten ERgebnisse aus einer CSV Datei, gibt 0 bei Fehler zurück, sonst 1
-Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse);
+    // Lädt alle gespeicherten ERgebnisse aus einer CSV Datei, gibt 0 bei Fehler zurück, sonst 1
+    Status ergebnisse_laden(const char *dateiname, Ergebnis **ergebnisse, int *anzahl_ergebnisse);
 
-//Trägt akzuelle Datum & Uhrzeit ein
-void ergebnis_Zeitstempel(char datum[DATUM_LEN]);
+    // Trägt akzuelle Datum & Uhrzeit ein
+    void ergebnis_Zeitstempel(char datum[DATUM_LEN]);
 
 #ifdef __cplusplus
 }

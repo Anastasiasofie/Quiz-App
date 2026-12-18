@@ -6,22 +6,23 @@
 #include <cstdio>
 #include <cstdlib>
 
-
 // Unit Tests für csv_oeffnen
 
-TEST_CASE("CSV Datei erfolgreich öffnen", "[csv_oeffnen]") {
+TEST_CASE("CSV Datei erfolgreich öffnen", "[csv_oeffnen]")
+{
 
     FILE *datei = csv_oeffnen("docs/fragen.csv");
 
     CHECK(datei != NULL);
 
-    if (datei != NULL) {
+    if (datei != NULL)
+    {
         fclose(datei);
     }
 }
 
-
-TEST_CASE("Nicht existierende CSV Datei öffnen", "[csv_oeffnen]") {
+TEST_CASE("Nicht existierende CSV Datei öffnen", "[csv_oeffnen]")
+{
 
     FILE *datei = csv_oeffnen("docs/datei_existiert_nicht.csv");
 
@@ -30,16 +31,15 @@ TEST_CASE("Nicht existierende CSV Datei öffnen", "[csv_oeffnen]") {
 
 // Unit Tests für csv_zeile_aufteilen
 
-
-TEST_CASE("CSV Zeile korrekt aufteilen [csv_zeile_aufteilen]") {
+TEST_CASE("CSV Zeile korrekt aufteilen [csv_zeile_aufteilen]")
+{
 
     char felder[4][MAX_TEXT];
 
     int anzahl = csv_zeile_aufteilen(
         "Wie heisst du?;Max;Mueller;20",
         felder,
-        4
-    );
+        4);
 
     CHECK(anzahl == 4);
 
@@ -49,8 +49,8 @@ TEST_CASE("CSV Zeile korrekt aufteilen [csv_zeile_aufteilen]") {
     CHECK(strcmp(felder[3], "20") == 0);
 }
 
-
-TEST_CASE("CSV Zeile mit nur einem Feld", "[csv_zeile_aufteilen]") {
+TEST_CASE("CSV Zeile mit nur einem Feld", "[csv_zeile_aufteilen]")
+{
 
     char felder[4][MAX_TEXT];
 
@@ -60,7 +60,8 @@ TEST_CASE("CSV Zeile mit nur einem Feld", "[csv_zeile_aufteilen]") {
     CHECK(strcmp(felder[0], "Hallo") == 0);
 }
 
-TEST_CASE("CSV Zeile mit leeren Feldern", "[csv_zeile_aufteilen]") {
+TEST_CASE("CSV Zeile mit leeren Feldern", "[csv_zeile_aufteilen]")
+{
 
     char felder[4][MAX_TEXT];
 
@@ -74,38 +75,38 @@ TEST_CASE("CSV Zeile mit leeren Feldern", "[csv_zeile_aufteilen]") {
     CHECK(strcmp(felder[3], "") == 0);
 }
 
-
-TEST_CASE("NULL als Zeile", "[csv_zeile_aufteilen]") {
+TEST_CASE("NULL als Zeile", "[csv_zeile_aufteilen]")
+{
 
     char felder[4][MAX_TEXT];
 
     CHECK(csv_zeile_aufteilen(NULL, felder, 4) == -1);
 }
 
-
-TEST_CASE("NULL als Feldmatrix", "[csv_zeile_aufteilen]") {
+TEST_CASE("NULL als Feldmatrix", "[csv_zeile_aufteilen]")
+{
 
     CHECK(csv_zeile_aufteilen("Max;20", NULL, 4) == -1);
 }
 
-
-TEST_CASE("Maximale Feldanzahl gleich null", "[csv_zeile_aufteilen]") {
+TEST_CASE("Maximale Feldanzahl gleich null", "[csv_zeile_aufteilen]")
+{
 
     char felder[4][MAX_TEXT];
 
     CHECK(csv_zeile_aufteilen("Max;20", felder, 0) == -1);
 }
 
-
-TEST_CASE("Mehr Felder als erlaubt", "[csv_zeile_aufteilen]") {
+TEST_CASE("Mehr Felder als erlaubt", "[csv_zeile_aufteilen]")
+{
 
     char felder[2][MAX_TEXT];
 
     CHECK(csv_zeile_aufteilen("Max;20;Berlin", felder, 2) == -1);
 }
 
-
-TEST_CASE("Text ist zu lang", "[csv_zeile_aufteilen]") {
+TEST_CASE("Text ist zu lang", "[csv_zeile_aufteilen]")
+{
 
     char zeile[300];
 
@@ -116,27 +117,32 @@ TEST_CASE("Text ist zu lang", "[csv_zeile_aufteilen]") {
     CHECK(csv_zeile_aufteilen(zeile, felder, 2) == -1);
 }
 
-//Unit Tests für csv_zeile_pruefen
+// Unit Tests für csv_zeile_pruefen
 
-TEST_CASE("csv_zeile_pruefen prüft die Anzahl der Felder", "[csv_zeile_pruefen]") {
+TEST_CASE("csv_zeile_pruefen prüft die Anzahl der Felder", "[csv_zeile_pruefen]")
+{
 
-    SECTION("Genau sieben Felder") {
+    SECTION("Genau sieben Felder")
+    {
         CHECK(csv_zeile_pruefen(7) == 1);
     }
 
-    SECTION("Zu wenige Felder") {
+    SECTION("Zu wenige Felder")
+    {
         CHECK(csv_zeile_pruefen(6) == 0);
         CHECK(csv_zeile_pruefen(0) == 0);
     }
 
-    SECTION("Zu viele Felder") {
+    SECTION("Zu viele Felder")
+    {
         CHECK(csv_zeile_pruefen(8) == 0);
     }
 }
 
 // Unit Tests für felder_pruefen
 
-TEST_CASE("felder_pruefen prüft die Pflichtfelder", "[felder_pruefen]") {
+TEST_CASE("felder_pruefen prüft die Pflichtfelder", "[felder_pruefen]")
+{
 
     char felder[7][MAX_TEXT] = {
         "Thema",
@@ -145,74 +151,86 @@ TEST_CASE("felder_pruefen prüft die Pflichtfelder", "[felder_pruefen]") {
         "Antwort B",
         "Antwort C",
         "Antwort D",
-        "A"
-    };
+        "A"};
 
-    SECTION("Alle Pflichtfelder sind ausgefüllt") {
+    SECTION("Alle Pflichtfelder sind ausgefüllt")
+    {
         CHECK(felder_pruefen(felder) == OK);
     }
 
-    SECTION("Thema fehlt") {
+    SECTION("Thema fehlt")
+    {
         strcpy(felder[0], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGES_THEMA);
     }
 
-    SECTION("Frage fehlt") {
+    SECTION("Frage fehlt")
+    {
         strcpy(felder[1], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_FRAGE);
     }
 
-    SECTION("Antwort A fehlt") {
+    SECTION("Antwort A fehlt")
+    {
         strcpy(felder[2], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
     }
 
-    SECTION("Antwort B fehlt") {
+    SECTION("Antwort B fehlt")
+    {
         strcpy(felder[3], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
     }
 
-    SECTION("Antwort C fehlt") {
+    SECTION("Antwort C fehlt")
+    {
         strcpy(felder[4], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
     }
 
-    SECTION("Antwort D fehlt") {
+    SECTION("Antwort D fehlt")
+    {
         strcpy(felder[5], "");
         CHECK(felder_pruefen(felder) == ERR_UNGUELTIGE_ANTWORT);
     }
 
-    SECTION("Null-Zeiger wird übergeben") {
+    SECTION("Null-Zeiger wird übergeben")
+    {
         CHECK(felder_pruefen(nullptr) == ERR_PARAMETER);
     }
 }
 
-//Unit Tests für richtige_antwort_umwandeln
+// Unit Tests für richtige_antwort_umwandeln
 
-TEST_CASE("richtige_antwort_umwandeln wandelt Antworten korrekt um", "[richtige_antwort_umwandeln]") {
+TEST_CASE("richtige_antwort_umwandeln wandelt Antworten korrekt um", "[richtige_antwort_umwandeln]")
+{
 
-    SECTION("Großbuchstaben A bis D") {
+    SECTION("Großbuchstaben A bis D")
+    {
         CHECK(richtige_antwort_umwandeln("A") == 0);
         CHECK(richtige_antwort_umwandeln("B") == 1);
         CHECK(richtige_antwort_umwandeln("C") == 2);
         CHECK(richtige_antwort_umwandeln("D") == 3);
     }
 
-    SECTION("Kleinbuchstaben a bis d") {
+    SECTION("Kleinbuchstaben a bis d")
+    {
         CHECK(richtige_antwort_umwandeln("a") == 0);
         CHECK(richtige_antwort_umwandeln("b") == 1);
         CHECK(richtige_antwort_umwandeln("c") == 2);
         CHECK(richtige_antwort_umwandeln("d") == 3);
     }
 
-    SECTION("Zahlen 1 bis 4") {
+    SECTION("Zahlen 1 bis 4")
+    {
         CHECK(richtige_antwort_umwandeln("1") == 0);
         CHECK(richtige_antwort_umwandeln("2") == 1);
         CHECK(richtige_antwort_umwandeln("3") == 2);
         CHECK(richtige_antwort_umwandeln("4") == 3);
     }
 
-    SECTION("Ungültige Eingaben") {
+    SECTION("Ungültige Eingaben")
+    {
         CHECK(richtige_antwort_umwandeln("E") == -1);
         CHECK(richtige_antwort_umwandeln("5") == -1);
         CHECK(richtige_antwort_umwandeln("") == -1);
@@ -221,25 +239,27 @@ TEST_CASE("richtige_antwort_umwandeln wandelt Antworten korrekt um", "[richtige_
     }
 }
 
-//Unit tests für finde_fragensatz
+// Unit tests für finde_fragensatz
 
-TEST_CASE("Vorhandenes Thema finden", "[finde_fragensatz]") {
+TEST_CASE("Vorhandenes Thema finden", "[finde_fragensatz]")
+{
 
-    static Fragensammlung sammlung = {};  
-    //wurde mit static deklariert, da sonst stack overflow -> dynamische Speicherallokierung muss noch implementiert werden
+    static Fragensammlung sammlung = {};
+    // wurde mit static deklariert, da sonst stack overflow -> dynamische Speicherallokierung muss noch implementiert werden
 
     sammlung.anzahl_fragensaetze = 2;
 
     strcpy(sammlung.saetze[0].thema, "Mathematik");
     strcpy(sammlung.saetze[1].thema, "Informatik");
 
-    Fragensatz* ergebnis = finde_fragensatz(&sammlung, "Informatik");
+    Fragensatz *ergebnis = finde_fragensatz(&sammlung, "Informatik");
 
     REQUIRE(ergebnis != NULL);
     CHECK(strcmp(ergebnis->thema, "Informatik") == 0);
 }
 
-TEST_CASE("finde_fragensatz gibt NULL zurück, wenn Thema nicht existiert", "[finde_fragensatz]") {
+TEST_CASE("finde_fragensatz gibt NULL zurück, wenn Thema nicht existiert", "[finde_fragensatz]")
+{
 
     static Fragensammlung sammlung = {};
 
@@ -248,25 +268,27 @@ TEST_CASE("finde_fragensatz gibt NULL zurück, wenn Thema nicht existiert", "[fi
     strcpy(sammlung.saetze[0].thema, "Mathematik");
     strcpy(sammlung.saetze[1].thema, "Informatik");
 
-    Fragensatz* ergebnis =
+    Fragensatz *ergebnis =
         finde_fragensatz(&sammlung, "Physik");
 
     REQUIRE(ergebnis == NULL);
 }
 
-TEST_CASE("finde_fragensatz gibt NULL bei leerer Sammlung zurück", "[finde_fragensatz]") {
+TEST_CASE("finde_fragensatz gibt NULL bei leerer Sammlung zurück", "[finde_fragensatz]")
+{
 
     static Fragensammlung sammlung = {};
 
     sammlung.anzahl_fragensaetze = 0;
 
-    Fragensatz* ergebnis =
+    Fragensatz *ergebnis =
         finde_fragensatz(&sammlung, "Mathematik");
 
     REQUIRE(ergebnis == NULL);
 }
 
-TEST_CASE("finde_fragensatz gibt den richtigen Fragensatz zurück", "[finde_fragensatz]") {
+TEST_CASE("finde_fragensatz gibt den richtigen Fragensatz zurück", "[finde_fragensatz]")
+{
 
     static Fragensammlung sammlung = {};
 
@@ -276,21 +298,22 @@ TEST_CASE("finde_fragensatz gibt den richtigen Fragensatz zurück", "[finde_frag
     strcpy(sammlung.saetze[1].thema, "Informatik");
     strcpy(sammlung.saetze[2].thema, "Biologie");
 
-    Fragensatz* ergebnis =
+    Fragensatz *ergebnis =
         finde_fragensatz(&sammlung, "Biologie");
 
     REQUIRE(ergebnis == &sammlung.saetze[2]);
     REQUIRE(strcmp(ergebnis->thema, "Biologie") == 0);
 }
 
-//Integrationstest für import_csv
+// Integrationstest für import_csv
 
 // Test 1: Erfolgreicher Import mit mehreren Themen
-TEST_CASE("CSV-Datei wird korrekt importiert und erweitert", "[import_csv]") {
+TEST_CASE("CSV-Datei wird korrekt importiert und erweitert", "[import_csv]")
+{
 
     const char *dateiname = "docs/fragen.csv";
 
-    Fragensammlung *sammlung =(Fragensammlung *)calloc(1, sizeof(Fragensammlung));
+    Fragensammlung *sammlung = (Fragensammlung *)calloc(1, sizeof(Fragensammlung));
 
     REQUIRE(sammlung != NULL);
 
@@ -315,7 +338,6 @@ TEST_CASE("CSV-Datei wird korrekt importiert und erweitert", "[import_csv]") {
     REQUIRE(programmieren != NULL);
     REQUIRE(programmieren->anzahl_fragen == 8);
     CHECK(programmieren->fragen[0].richtige_antwort == 2);
-
 
     // 2. Eigene CSV-Datei erstellen
     const char *eigene_datei = "test_eigene_fragen.csv";
@@ -347,9 +369,9 @@ TEST_CASE("CSV-Datei wird korrekt importiert und erweitert", "[import_csv]") {
     std::remove(eigene_datei);
 }
 
-
 // Test 2: Fehlende Datei erkennen
-TEST_CASE("Fehlende CSV-Datei wird erkannt", "[import_csv]") {
+TEST_CASE("Fehlende CSV-Datei wird erkannt", "[import_csv]")
+{
 
     Fragensammlung *sammlung =
         (Fragensammlung *)calloc(1, sizeof(Fragensammlung));
@@ -361,9 +383,9 @@ TEST_CASE("Fehlende CSV-Datei wird erkannt", "[import_csv]") {
     free(sammlung);
 }
 
-
 // Test 3: Fehlerhafte CSV-Datei erkennen
-TEST_CASE("Fehlerhafte CSV-Zeile wird erkannt", "[import_csv]") {
+TEST_CASE("Fehlerhafte CSV-Zeile wird erkannt", "[import_csv]")
+{
 
     const char *dateiname = "test_fehler.csv";
 
@@ -387,9 +409,9 @@ TEST_CASE("Fehlerhafte CSV-Zeile wird erkannt", "[import_csv]") {
     std::remove(dateiname);
 }
 
-
 // Test 4: Ungültige richtige Antwort erkennen
-TEST_CASE("Ungültige richtige Antwort wird erkannt", "[import_csv]") {
+TEST_CASE("Ungültige richtige Antwort wird erkannt", "[import_csv]")
+{
 
     const char *dateiname = "test_antwort.csv";
 
@@ -412,7 +434,8 @@ TEST_CASE("Ungültige richtige Antwort wird erkannt", "[import_csv]") {
 }
 
 // Test 5: Kopfzeile, Kommentare, Leerzeilen und Windows-Zeilenenden
-TEST_CASE("CSV ignoriert Kopfzeile Kommentare und Leerzeilen", "[import_csv]") {
+TEST_CASE("CSV ignoriert Kopfzeile Kommentare und Leerzeilen", "[import_csv]")
+{
 
     const char *dateiname = "test_format.csv";
 
@@ -441,9 +464,9 @@ TEST_CASE("CSV ignoriert Kopfzeile Kommentare und Leerzeilen", "[import_csv]") {
     std::remove(dateiname);
 }
 
-
 // Test 6: Leere CSV-Datei erkennen
-TEST_CASE("Leere CSV-Datei wird erkannt", "[import_csv]") {
+TEST_CASE("Leere CSV-Datei wird erkannt", "[import_csv]")
+{
 
     const char *dateiname = "test_leer.csv";
 

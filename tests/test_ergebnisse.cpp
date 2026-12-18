@@ -15,7 +15,8 @@ static void testdatei_schreiben(const char *dateiname, const char *inhalt)
 
 // Unit Tests für ergebnis_Zeitstempel
 
-TEST_CASE("Zeitstempel wird korrekt erstellt", "[ergebnis_Zeitstempel]") {
+TEST_CASE("Zeitstempel wird korrekt erstellt", "[ergebnis_Zeitstempel]")
+{
 
     char datum[DATUM_LEN] = {};
 
@@ -30,7 +31,8 @@ TEST_CASE("Zeitstempel wird korrekt erstellt", "[ergebnis_Zeitstempel]") {
 
 // Unit Tests für ergebnisse_speichern
 
-TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]") {
+TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]")
+{
 
     const char *dateiname = "test_ergebnisse.csv";
     std::remove(dateiname);
@@ -40,7 +42,6 @@ TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]") {
     strcpy(ergebnis.thema, "Programmierung");
     ergebnis.richtig = 3;
     ergebnis.gesamt = 5;
-
 
     CHECK(ergebnisse_speichern(dateiname, &ergebnis) == OK);
 
@@ -56,9 +57,10 @@ TEST_CASE("Ergebnis erfolgreich speichern", "[ergebnisse_speichern]") {
     std::remove(dateiname);
 }
 
-TEST_CASE("Ergebnis speichern mit ungültigen Parametern","[ergebnisse_speichern]") {
+TEST_CASE("Ergebnis speichern mit ungültigen Parametern", "[ergebnisse_speichern]")
+{
 
- Ergebnis ergebnis = {};
+    Ergebnis ergebnis = {};
 
     CHECK(ergebnisse_speichern(NULL, &ergebnis) == ERR_PARAMETER);
 
@@ -66,11 +68,13 @@ TEST_CASE("Ergebnis speichern mit ungültigen Parametern","[ergebnisse_speichern
 }
 // Unit Tests für ergebnisse_laden
 
-TEST_CASE("Mehrere Ergebnisse erfolgreich laden", "[ergebnisse_laden]") {
+TEST_CASE("Mehrere Ergebnisse erfolgreich laden", "[ergebnisse_laden]")
+{
 
     const char *dateiname = "test_ergebnisse.csv";
 
-    testdatei_schreiben(dateiname, "2026-12-16 10:00;Programmierung;3;5\n" "2026-12-16 11:00;Mathematik;4;4\n");
+    testdatei_schreiben(dateiname, "2026-12-16 10:00;Programmierung;3;5\n"
+                                   "2026-12-16 11:00;Mathematik;4;4\n");
 
     Ergebnis *ergebnisse = NULL;
     int anzahl = 0;
@@ -91,7 +95,8 @@ TEST_CASE("Mehrere Ergebnisse erfolgreich laden", "[ergebnisse_laden]") {
     std::remove(dateiname);
 }
 
-TEST_CASE("Nicht vorhandene Ergebnisdatei laden", "[ergebnisse_laden]") {
+TEST_CASE("Nicht vorhandene Ergebnisdatei laden", "[ergebnisse_laden]")
+{
 
     const char *dateiname = "datei_existiert_nicht.csv";
     std::remove(dateiname);
@@ -105,18 +110,19 @@ TEST_CASE("Nicht vorhandene Ergebnisdatei laden", "[ergebnisse_laden]") {
     CHECK(anzahl == 0);
 }
 
-TEST_CASE("Ungültige Ergebniszeilen werden übersprungen", "[ergebnisse_laden]") {
+TEST_CASE("Ungültige Ergebniszeilen werden übersprungen", "[ergebnisse_laden]")
+{
 
     const char *dateiname = "test_ergebnisse.csv";
 
     testdatei_schreiben(dateiname,
-        "2026-12-16 10:00;Programmierung;3;5\n"
-        "Das ist keine gültige Zeile\n"
-        "2026-12-16 11:00;Mathematik;8;5\n"
-        "2026-12-16 12:00;Informatik;2;4\n");
+                        "2026-12-16 10:00;Programmierung;3;5\n"
+                        "Das ist keine gültige Zeile\n"
+                        "2026-12-16 11:00;Mathematik;8;5\n"
+                        "2026-12-16 12:00;Informatik;2;4\n");
 
     Ergebnis *ergebnisse = NULL;
-    
+
     int anzahl = 0;
 
     REQUIRE(ergebnisse_laden(dateiname, &ergebnisse, &anzahl) == OK);
@@ -130,7 +136,8 @@ TEST_CASE("Ungültige Ergebniszeilen werden übersprungen", "[ergebnisse_laden]"
     std::remove(dateiname);
 }
 
-TEST_CASE("Ergebnisse laden mit ungültigen Parametern", "[ergebnisse_laden]") {
+TEST_CASE("Ergebnisse laden mit ungültigen Parametern", "[ergebnisse_laden]")
+{
 
     Ergebnis *ergebnisse = NULL;
     int anzahl = 0;

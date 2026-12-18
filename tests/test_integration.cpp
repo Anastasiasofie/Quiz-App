@@ -1,4 +1,4 @@
-//Hier wird getestet ob die einzelnen Module zusammenarbeiten können
+// Hier wird getestet ob die einzelnen Module zusammenarbeiten können
 #include "catch.hpp"
 
 #include "data.h"
@@ -13,15 +13,17 @@
 #include <unistd.h>
 
 // Simuliert Benutzereingaben und fängt printf-Ausgaben ab
-class ConsoleTest {
+class ConsoleTest
+{
 private:
-    FILE* eingabe;
-    FILE* ausgabe;
+    FILE *eingabe;
+    FILE *ausgabe;
     int alte_stdin;
     int alte_stdout;
 
 public:
-    ConsoleTest(const char* benutzereingabe = "") {
+    ConsoleTest(const char *benutzereingabe = "")
+    {
         eingabe = tmpfile();
         ausgabe = tmpfile();
 
@@ -40,7 +42,8 @@ public:
         clearerr(stdout);
     }
 
-    std::string output() {
+    std::string output()
+    {
         fflush(stdout);
         rewind(ausgabe);
 
@@ -48,14 +51,16 @@ public:
         std::string text;
 
         size_t gelesen;
-        while ((gelesen = fread(puffer, 1, sizeof(puffer), ausgabe)) > 0) {
+        while ((gelesen = fread(puffer, 1, sizeof(puffer), ausgabe)) > 0)
+        {
             text.append(puffer, gelesen);
         }
 
         return text;
     }
 
-    ~ConsoleTest() {
+    ~ConsoleTest()
+    {
         fflush(stdout);
 
         dup2(alte_stdin, fileno(stdin));
@@ -74,7 +79,8 @@ public:
 
 // Integrationstest: Import + UI
 
-TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integration]") {
+TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integration]")
+{
 
     static Fragensammlung sammlung = {};
 
@@ -84,7 +90,6 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
     REQUIRE(import_csv("docs/fragen.csv", &sammlung) == OK);
 
     REQUIRE(sammlung.anzahl_fragensaetze == 2);
-
 
     // 2. Themenanzeige testen
     {
@@ -97,7 +102,6 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
         CHECK(text.find("Allgemeinwissen") != std::string::npos);
         CHECK(text.find("C-Programmierung") != std::string::npos);
     }
-
 
     // 3. Thema auswählen (Eingabe: 1)
     int thema_index;
@@ -114,13 +118,12 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
 
     REQUIRE(thema_index == 0);
 
-
     // 4. Erste Frage beantworten (Eingabe: B)
-    Fragensatz* satz = &sammlung.saetze[thema_index];
+    Fragensatz *satz = &sammlung.saetze[thema_index];
 
     REQUIRE(satz->anzahl_fragen > 0);
 
-    Frage* frage = &satz->fragen[0];
+    Frage *frage = &satz->fragen[0];
 
     int antwort;
 
@@ -131,13 +134,12 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
 
         std::string text = console.output();
 
-        CHECK(text.find("Was ist die Hauptstadt von Australien?")!= std::string::npos);
+        CHECK(text.find("Was ist die Hauptstadt von Australien?") != std::string::npos);
 
         CHECK(text.find("Canberra") != std::string::npos);
     }
 
     CHECK(antwort == 1);
-
 
     // 5. Rückmeldung testen
     {
@@ -153,12 +155,13 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
     }
 }
 
-//Integrationstest: Import + Quizlogik 
+// Integrationstest: Import + Quizlogik
 
-TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden","[integration][import][quiz]") {
+TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden", "[integration][import][quiz]")
+{
 
     // 1. Fragen importieren
-   static Fragensammlung sammlung = {};
+    static Fragensammlung sammlung = {};
 
     REQUIRE(import_csv("docs/fragen.csv", &sammlung) == OK);
     REQUIRE(sammlung.anzahl_fragensaetze > 0);
@@ -183,8 +186,10 @@ TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden","[in
 
     bool gefunden = false;
 
-    for (int i = 0; i < satz->anzahl_fragen; i++) {
-        if (frage == &satz->fragen[i]) {
+    for (int i = 0; i < satz->anzahl_fragen; i++)
+    {
+        if (frage == &satz->fragen[i])
+        {
             gefunden = true;
             break;
         }
@@ -203,9 +208,10 @@ TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden","[in
     runde_freigeben(&runde);
 }
 
-//Integrationstest: Quizlogik + Ergebnisse
+// Integrationstest: Quizlogik + Ergebnisse
 
-TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden","[integration][quiz][ergebnisse]") {
+TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden", "[integration][quiz][ergebnisse]")
+{
 
     // 1. Test-Fragensatz erstellen
     Fragensatz satz = {};
@@ -233,20 +239,20 @@ TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden","[integration]
     ergebnis.gesamt = runde.anzahl_fragen;
 
     // 5. Ergebnis speichern
-    const char* dateiname = "test_integration_ergebnis.csv";
+    const char *dateiname = "test_integration_ergebnis.csv";
     std::remove(dateiname);
 
-    REQUIRE(ergebnisse_speichern(dateiname, &ergebnis ) == OK);
+    REQUIRE(ergebnisse_speichern(dateiname, &ergebnis) == OK);
 
     // 6. Gespeicherte Datei überprüfen
-    FILE* datei = fopen(dateiname, "r");
+    FILE *datei = fopen(dateiname, "r");
     REQUIRE(datei != NULL);
 
     char zeile[512] = {};
 
     REQUIRE(fgets(zeile, sizeof(zeile), datei) != NULL);
 
-    CHECK(strcmp(zeile,"2026-12-16 10:00;Programmierung;1;1\n") == 0);
+    CHECK(strcmp(zeile, "2026-12-16 10:00;Programmierung;1;1\n") == 0);
 
     fclose(datei);
 
