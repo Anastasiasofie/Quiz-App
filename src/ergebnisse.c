@@ -17,6 +17,7 @@ void ergebnis_Zeitstempel(char datum[DATUM_LEN]) {
 }
 
 Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis, char *meldung, size_t meldung_anzahl) {
+    
     if (!dateiname || !ergebnis || !meldung || meldung_anzahl == 0) {
         return ERR_PARAMETER;
     }

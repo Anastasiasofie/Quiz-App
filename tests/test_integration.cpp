@@ -1,15 +1,16 @@
 //Hier wird getestet ob die einzelnen Module zusammenarbeiten können
-#define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 
 #include "data.h"
 #include "import.h"
 #include "ui.h"
+#include "quiz.h"
+#include "ergebnisse.h"
 
 #include <cstdio>
 #include <cstring>
 #include <string>
-#include <io.h>
+#include <unistd.h>
 
 // Simuliert Benutzereingaben und fängt printf-Ausgaben ab
 class ConsoleTest {
@@ -71,6 +72,7 @@ public:
     }
 };
 
+// Integrationstest: Import + UI
 
 TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integration]") {
 
@@ -79,7 +81,7 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
     // 1. CSV importieren
     std::memset(&sammlung, 0, sizeof(sammlung));
 
-    REQUIRE(import_csv("docs/fragen.csv", &sammlung) == 1);
+    REQUIRE(import_csv("docs/fragen.csv", &sammlung) == OK);
 
     REQUIRE(sammlung.anzahl_fragensaetze == 2);
 
@@ -149,4 +151,109 @@ TEST_CASE("Importierte Fragen funktionieren mit der UI", "[import][ui][integrati
 
         CHECK(text.find("Richtig!") != std::string::npos);
     }
+}
+
+//Integrationstest: Import + Quizlogik 
+
+TEST_CASE("Importierte Fragen können für eine Quizrunde verwendet werden","[integration][import][quiz]") {
+
+    // 1. Fragen importieren
+   static Fragensammlung sammlung = {};
+
+    REQUIRE(import_csv("docs/fragen.csv", &sammlung) == OK);
+    REQUIRE(sammlung.anzahl_fragensaetze > 0);
+
+    // 2. Ersten Fragensatz auswählen
+    Fragensatz *satz = &sammlung.saetze[0];
+
+    REQUIRE(satz->anzahl_fragen > 0);
+
+    // 3. Quizrunde mit importierten Fragen starten
+    Runde runde = {};
+
+    REQUIRE(runde_starten(&runde, satz, satz->thema, 1) == OK);
+
+    CHECK(runde.anzahl_fragen == 1);
+    CHECK(runde.thema == std::string(satz->thema));
+
+    // 4. Prüfen, ob eine importierte Frage verwendet wird
+    const Frage *frage = runde_naechste(&runde);
+
+    REQUIRE(frage != nullptr);
+
+    bool gefunden = false;
+
+    for (int i = 0; i < satz->anzahl_fragen; i++) {
+        if (frage == &satz->fragen[i]) {
+            gefunden = true;
+            break;
+        }
+    }
+
+    CHECK(gefunden);
+
+    // 5. Antwort auswerten
+    int antwort = frage->richtige_antwort;
+
+    CHECK(runde_antwort(&runde, antwort) == 1);
+    CHECK(runde.richtige_antworten == 1);
+    CHECK(runde_beenden(&runde));
+
+    // 6. Speicher freigeben
+    runde_freigeben(&runde);
+}
+
+//Integrationstest: Quizlogik + Ergebnisse
+// Integrationstest: Quizlogik + Ergebnisspeicherung
+
+TEST_CASE("Quizergebnis kann nach einer Runde gespeichert werden","[integration][quiz][ergebnisse]") {
+
+    // 1. Test-Fragensatz erstellen
+    Fragensatz satz = {};
+    strcpy(satz.thema, "Programmierung");
+
+    satz.anzahl_fragen = 1;
+    strcpy(satz.fragen[0].frage, "Was ist C?");
+    satz.fragen[0].richtige_antwort = 1;
+
+    // 2. Quizrunde starten
+    Runde runde = {};
+
+    REQUIRE(runde_starten(&runde, &satz, satz.thema, 1) == OK);
+
+    // 3. Richtige Antwort geben
+    CHECK(runde_antwort(&runde, 1) == 1);
+
+    // 4. Ergebnis aus den Rundendaten erstellen
+    Ergebnis ergebnis = {};
+
+    strcpy(ergebnis.datum, "2026-12-16 10:00");
+    strcpy(ergebnis.thema, runde.thema);
+
+    ergebnis.richtig = runde.richtige_antworten;
+    ergebnis.gesamt = runde.anzahl_fragen;
+
+    // 5. Ergebnis speichern
+    const char* dateiname = "test_integration_ergebnis.csv";
+    std::remove(dateiname);
+
+    char meldung[MAX_MELDUNG] = {};
+
+    REQUIRE(ergebnisse_speichern(dateiname, &ergebnis, meldung, sizeof(meldung) ) == OK);
+
+    // 6. Gespeicherte Datei überprüfen
+    FILE* datei = fopen(dateiname, "r");
+    REQUIRE(datei != NULL);
+
+    char zeile[512] = {};
+
+    REQUIRE(fgets(zeile, sizeof(zeile), datei) != NULL);
+
+    CHECK(strcmp(zeile,"2026-12-16 10:00;Programmierung;1;1\n") == 0);
+
+    fclose(datei);
+
+    // 7. Aufräumen
+    runde_freigeben(&runde);
+    std::remove(dateiname);
 }

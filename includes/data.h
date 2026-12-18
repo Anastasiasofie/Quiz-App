@@ -49,7 +49,7 @@ typedef struct {
 
     int anzahl_fragen;
 
-    int kapazitaet;
+    int kapazitaet;   //vielleicht überflüssig
 
     int uebersprungen;
 

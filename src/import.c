@@ -133,7 +133,6 @@ if (dateiname == NULL || sammlung == NULL) {
 FILE *datei = csv_oeffnen(dateiname); 
 
 if (datei == NULL) {
-        fprintf(stderr, "Fehler: CSV-Datei konnte nicht geöffnet werden.\n");
         return ERR_DATEI_FEHLT;
 }
 
@@ -170,7 +169,6 @@ if (datei == NULL) {
 
     // Prüfen, ob die Zeile vollständig eingelesen wurde
     if (strchr(zeile, '\n') == NULL && !feof(datei)) {
-        fprintf(stderr, "Fehler: Zeile %d ist zu lang.\n", zeilennummer);
         fclose(datei);
         return ERR_ZEILE_ZU_LANG;
     }
@@ -179,7 +177,6 @@ if (datei == NULL) {
     int anzahl_felder = csv_zeile_aufteilen(zeile, felder, 7);
 
     if (!frage_pruefen(felder, anzahl_felder)) {
-        fprintf(stderr, "Fehler: Ungültige Frage in Zeile %d.\n", zeilennummer);
         fclose(datei);
         return ERR_UNGUELTIGE_FRAGE;
     }
@@ -188,7 +185,6 @@ if (datei == NULL) {
     int richtige_antwort = richtige_antwort_umwandeln(felder[6]);
 
     if (richtige_antwort == -1) {
-        fprintf(stderr, "Fehler: Ungültige richtige Antwort in Zeile %d.\n", zeilennummer);
         fclose(datei);
         return ERR_UNGUELTIGE_ANTWORT;
     }
@@ -201,7 +197,6 @@ if (datei == NULL) {
         if (satz == NULL) {
 
             if (sammlung->anzahl_fragensaetze >= MAX_FRAGENSATZ) {
-                fprintf(stderr, "Fehler: Maximale Anzahl an Themen erreicht.\n");
                 fclose(datei);
                 return ERR_MAX_THEMEN;
             }
@@ -217,8 +212,6 @@ if (datei == NULL) {
 
         // Prüfen, ob im Fragensatz noch Platz ist
         if (satz->anzahl_fragen >= MAX_FRAGEN) {
-            fprintf(stderr, "Fehler: Zu viele Fragen für das Thema %s.\n",
-                   satz->thema);
             fclose(datei);
             return ERR_MAX_FRAGEN;
         }
