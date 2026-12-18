@@ -208,7 +208,7 @@ void ui_verlauf_anzeigen(const Ergebnis *ergebnisse, int anzahl)
     }
 }
 
-void ui_status_fehler(Status status)
+void ui_status_fehler(Status status) //Bewusst Benutzerfreundlich gehalten
 {
     switch (status)
     {
