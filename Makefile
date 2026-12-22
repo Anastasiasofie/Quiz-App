@@ -3,8 +3,8 @@ CC = gcc
 CXX = g++
 
 # Compiler-Einstellungen
-CFLAGS = -Wall -Wextra -Iincludes -Isrc
-CXXFLAGS = -Wall -Wextra -Iincludes -Isrc -Itests
+CFLAGS = -Wall -Wextra -Iinclude -Isrc
+CXXFLAGS = -Wall -Wextra -Iinclude -Isrc -Itests
 
 # Build-Ordner
 BUILD = build

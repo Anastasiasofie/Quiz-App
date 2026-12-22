@@ -245,7 +245,7 @@ TEST_CASE("Vorhandenes Thema finden", "[finde_fragensatz]")
 {
 
     static Fragensammlung sammlung = {};
-    // wurde mit static deklariert, da sonst stack overflow -> dynamische Speicherallokierung muss noch implementiert werden
+    // wurde mit static deklariert, da sonst stack overflow
 
     sammlung.anzahl_fragensaetze = 2;
 
