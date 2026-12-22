@@ -13,6 +13,7 @@
 #define MAX_ANTWORTEN 4 //Antwortmöglichkeiten pro Frage
 #define DATUM_LEN 20    //JJJJ-MM-TT HH:MM
 
+// Statuscodes für Fehlerbehandlung
 typedef enum {
     OK =0,
     ERR_DATEI_FEHLT,     //Datei existiert nicht

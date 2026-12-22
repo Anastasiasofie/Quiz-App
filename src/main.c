@@ -9,6 +9,7 @@
 #include "daten.h"
 #include "ui.h"
 
+// Standard-Dateipfade für Fragen und Ergebnisse
 #define STANDARD_FRAGEN "docs/fragen.csv"
 #define STANDARD_ERGEBNISSE "docs/ergebnisse.csv"
 
@@ -120,6 +121,7 @@ static int standard_fragen_laden(Fragensammlung *sammlung)
     return 1;
 }
 
+// Funktion zum Importieren eigener Fragen
 static void eigene_fragen_importieren(Fragensammlung *sammlung)
 {
     char dateiname[MAX_TEXT];

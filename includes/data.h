@@ -11,6 +11,7 @@
 #define MAX_ANTWORTEN 4    // Antwortmöglichkeiten pro Frage
 #define DATUM_LEN 20       // JJJJ-MM-TT HH:MM
 
+
 typedef enum
 {
     OK = 0,

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <time.h>
 
+// Ergebnisse dauerhaft speichern
 void ergebnis_Zeitstempel(char datum[DATUM_LEN])
 {
     time_t jetzt = time(NULL);
@@ -17,6 +18,7 @@ void ergebnis_Zeitstempel(char datum[DATUM_LEN])
     }
 }
 
+// Hängt ein Ergebnis an eine CSV Datei an, gibt 0 bei Fehler zurück, sonst 1
 Status ergebnisse_speichern(const char *dateiname, const Ergebnis *ergebnis)
 {
 

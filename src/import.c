@@ -19,7 +19,7 @@ FILE *csv_oeffnen(const char *dateiname)
 
 int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_felder)
 {
-    /*felder ist eine Matrix, jede Zeile ist ein char array,Frage, antwort_a und so weiter wird da drin gespeichert*/
+    //felder ist eine Matrix, jede Zeile ist ein char array,Frage, antwort_a und so weiter wird da drin gespeichert
 
     if (zeile == NULL || felder == NULL || max_felder <= 0)
     {
@@ -34,11 +34,12 @@ int csv_zeile_aufteilen(const char *zeile, char felder[][MAX_TEXT], int max_feld
 
         char zeichen = zeile[i];
 
+        // definierte Trennzeichen
         if (zeichen == ';' || zeichen == '\0' || zeichen == '\n' || zeichen == '\r')
-        { // definierte Trennzeichen
-
+        {
+        // Prüfen ob die maximale Anzahl an Feldern überschritten ist
             if (feld >= max_felder)
-            { // Prüfen ob die maximale Anzahl an Feldern überschritten ist
+            {
                 return -1;
             }
 
@@ -111,8 +112,9 @@ Status felder_pruefen(char felder[][MAX_TEXT])
     return OK;
 }
 
+// wichtig damit man als Antwort sowohl 1-4 als auch A-D eingeben kann
 int richtige_antwort_umwandeln(const char *richtige_antwort)
-{ // wichtig damit man als Antwort sowohl 1-4 als auch A-D eingeben kann
+{
 
     if (richtige_antwort == NULL || strlen(richtige_antwort) != 1)
     {

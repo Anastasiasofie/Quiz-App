@@ -1,7 +1,7 @@
 #ifndef QUIZ_H
 #define QUIZ_H
 
-#include "data.h"
+#include "daten.h"
 #ifdef __cplusplus
 extern "C"
 {

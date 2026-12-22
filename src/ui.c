@@ -63,6 +63,7 @@ int ui_lesen_zahl(const char *promt, int min, int max, int *wert)
     }
 }
 
+// Weitere UI-Funktionen
 int ui_hauptmenue(void)
 {
     int wahl;
@@ -189,6 +190,7 @@ void ui_rueckmeldung(int richtig, const Frage *f)
     }
 }
 
+
 void ui_ergebnis(int richtig, int gesamt)
 {
     printf("\n================================\n");
@@ -208,6 +210,7 @@ void ui_verlauf_anzeigen(const Ergebnis *ergebnisse, int anzahl)
     }
 }
 
+// Funktion zum Anzeigen von Fehlermeldungen basierend auf dem Statuscode
 void ui_status_fehler(Status status) //Bewusst Benutzerfreundlich gehalten
 {
     switch (status)
