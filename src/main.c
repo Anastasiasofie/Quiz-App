@@ -6,7 +6,7 @@
 #include "ergebnisse.h"
 #include "import.h"
 #include "quiz.h"
-#include "data.h"
+#include "daten.h"
 #include "ui.h"
 
 #define STANDARD_FRAGEN "docs/fragen.csv"
