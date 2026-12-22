@@ -14,26 +14,32 @@ Verständnis, Fehlerbehebung, Code generierung, Instruktionshilfe, Formulierungs
 ## 3. Konkrete Beispiele
 
 ### Verständnis
+
 Erläuterung von zu verwendenden Funktionen und Erklärhilfe für undurchsichtigen Code Stellen.
 
 ### Fehlerbehebung
+
 KI wurde gefragt warum ein Fehler auftritt und wie man ihn behebt. KI hat erklärt warum bestimmte Funktionen nicht funktionieren wie sie sollten.
 
 ### Code generierung
+
 Bei Unklarheit über Vorgehen, wurde KI nach einem Lösungsvorschlag gebeten. Dieses Code fragment wurde überprüft mit dem aktuellen Wissensstand und nach der Überprüfung gegebenenfalls übernommen.
 
 Make file : überwiegend von KI geschrieben, von uns überprüft
 
 ### Instruktionshilfe
+
 Hilfestellung beim Vorgehen : Manche Teile der Aufgabenstellung waren nicht direkt einsichtig. KI wurde benutzt um Vorgehen zu zeigen.
 
 Beispielsituation : Am Anfang des Projekts wurde KI gefragt wie man den import iplementieren kann. KI hat mehrere Möglichkeiten ausgegeben. Darunter auch die Verwendung von structs. Es wurde sich dann unabhängig davon mit den Möglichkeiten beschäftigt und selber abgewägt was für uns eine gute möglichkeit wäre.
 
 ### Formulierungshilfe
+
 Anforderungsdokumentation sprachlich aufbereitet und ausführlicher ausformuliert. Es wurde keine User Storys vollständig mittels generativer KI erzeugt.
 AI_Usage und Readme mittels KI sprachlich überprüft
 
 ### Hilfsfunktionen
+
 Fragenkatalog wurden vollständig mittels Generativer KI erzeugt und ungeprüft in eine CSV Datei gespeichert.
 
 ## 4. Überprüfung der Ergebnisse
