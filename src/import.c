@@ -1,5 +1,5 @@
 #include "import.h"
-#include "daten.h"
+#include "data.h"
 
 #include <stdio.h>
 #include <stdlib.h>

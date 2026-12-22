@@ -6,7 +6,7 @@
 #include "ergebnisse.h"
 #include "import.h"
 #include "quiz.h"
-#include "daten.h"
+#include "data.h"
 #include "ui.h"
 
 // Standard-Dateipfade für Fragen und Ergebnisse
